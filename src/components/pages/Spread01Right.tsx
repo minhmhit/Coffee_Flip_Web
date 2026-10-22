@@ -1,78 +1,91 @@
 import React from "react";
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { Cpu, Compass } from "lucide-react";
 
 export const Spread01Right: React.FC = () => {
   return (
-    <div className="flex flex-col justify-between h-full space-y-3">
+    <div className="flex flex-col justify-between h-full space-y-2.5">
       {/* Chapter Title Badge */}
       <div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-[#71fdbf]/15 text-[#71fdbf] border border-[#71fdbf]/30">
-            KIẾN TRÚC MÔ HÌNH
+          <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
+            SPREAD 01 · CHAPTER 1
           </span>
           <span className="text-[10px] font-mono text-[#d3c5ac]">
-            HỒI QUY BỘI OLS STEPWISE
+            THỊ XÃ BUÔN HỒ · ĐẮK LẮK
           </span>
         </div>
-        <h3 className="font-sans font-bold text-xl text-[#f3ded4] mt-1.5 leading-snug">
-          Phương Trình Vàng OLS Thực Nghiệm
+        <h3 className="font-sans font-bold text-lg text-[#f3ded4] mt-1 leading-snug">
+          Cốt Truyện: Cuộc Gặp Gỡ Định Mệnh
         </h3>
-        <p className="text-xs text-[#d3c5ac] mt-1 leading-relaxed">
-          Định lượng cơ chế truyền dẫn giá kỳ hạn quốc tế và chi phí năng lượng
-          vào thị trường nội địa.
+        <p className="text-xs text-[#d3c5ac] leading-relaxed">
+          Khi thuật toán Khám phá Tri thức (KDD) hội ngộ kinh nghiệm canh tác
+          4 năm trên đất đỏ bazan.
         </p>
       </div>
 
-      {/* The Golden Equation Card */}
-      <div className="p-3.5 rounded-xl bg-[#281d17]/90 border border-amber-400/40 space-y-2.5 shadow-[0_0_20px_rgba(251,191,36,0.12)]">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
-            THE GOLDEN EQUATION
-          </span>
-          <span className="px-2 py-0.5 rounded bg-amber-400 text-[#1b110b] font-mono font-bold text-[10px]">
-            R² = 92.53%
+      {/* 2 Characters Cards */}
+      <div className="grid grid-cols-2 gap-2">
+        {/* Minh Coder Card */}
+        <div className="p-2.5 rounded-xl bg-[#281d17]/85 border border-[#4cd7f6]/35 space-y-1">
+          <div className="flex items-center gap-1.5 text-[#4cd7f6]">
+            <Cpu className="w-3.5 h-3.5 shrink-0" />
+            <span className="font-mono font-bold text-xs truncate">
+              Minh Coder (SGU)
+            </span>
+          </div>
+          <p className="text-[10px] text-[#d3c5ac] leading-snug line-clamp-3">
+            SV IT năm cuối, đối mặt mùa đông công nghệ. Có rẫy 3ha Cư M&apos;gar:
+            Về quê làm Data Farmer?
+          </p>
+          <span className="inline-block text-[9px] font-mono text-[#4cd7f6] bg-[#4cd7f6]/10 px-2 py-0.5 rounded font-medium">
+            Vũ khí: Python · KDD · OLS
           </span>
         </div>
 
-        <div className="p-2.5 rounded-lg bg-black/60 border border-amber-400/25 text-center font-mono text-xs text-amber-200 leading-relaxed font-semibold">
-          Y = -1,671.32 + 0.8631·Lag1 + 4.0976·London + 61.3689·Oil
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 text-center text-[10px] font-mono">
-          <div className="p-1.5 rounded-lg bg-black/35 border border-white/5">
-            <span className="block text-[#d3c5ac]">Adj R²</span>
-            <span className="font-bold text-[#f3ded4]">92.34%</span>
+        {/* Bảy Lực Điền Card */}
+        <div className="p-2.5 rounded-xl bg-[#281d17]/85 border border-amber-400/35 space-y-1">
+          <div className="flex items-center gap-1.5 text-amber-400">
+            <Compass className="w-3.5 h-3.5 shrink-0" />
+            <span className="font-mono font-bold text-xs truncate">
+              Bảy Lực Điền
+            </span>
           </div>
-          <div className="p-1.5 rounded-lg bg-black/35 border border-white/5">
-            <span className="block text-[#d3c5ac]">F-statistic</span>
-            <span className="font-bold text-[#f3ded4]">487.43</span>
-          </div>
-          <div className="p-1.5 rounded-lg bg-black/35 border border-white/5">
-            <span className="block text-[#d3c5ac]">p-value</span>
-            <span className="font-bold text-[#71fdbf]">&lt; 0.001</span>
-          </div>
+          <p className="text-[10px] text-[#d3c5ac] leading-snug line-clamp-3">
+            4 năm bám rẫy bazan, trúng đỉnh 170k đ/kg: Mua xe, xây biệt phủ cưới
+            vợ hay vay nợ tái canh?
+          </p>
+          <span className="inline-block text-[9px] font-mono text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded font-medium">
+            Vũ khí: Thổ nhưỡng thực tế
+          </span>
         </div>
       </div>
 
-      {/* Actual vs Fitted Figure Preview - Enlarged to fill space */}
-      <div className="relative w-full h-[270px] rounded-xl overflow-hidden border border-amber-400/30 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex items-center justify-center">
+      {/* Timeseries Figure Preview - Enlarged & Crisp */}
+      <div className="relative w-full h-[255px] rounded-xl overflow-hidden border border-amber-400/30 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex items-center justify-center">
         <Image
-          src="/images/fig05_actual_vs_fitted.png"
-          alt="Độ Khớp Mô Hình OLS: Actual vs Fitted (R2 = 92.53%)"
+          src="/images/fig01_timeseries_overview.png"
+          alt="Tổng quan 153 Tháng Giá Cà Phê Tây Nguyên (2014-2026)"
           fill
           className="object-contain p-1"
           priority
         />
       </div>
 
-      {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-[#332721]/80 border border-white/5 flex items-center justify-between text-[11px] font-mono">
-        <span className="text-[#d3c5ac]">Độ chính xác Test 31 tháng:</span>
-        <span className="text-[#71fdbf] font-bold">
-          MAPE = 6.39% (Rất Xuất Sắc)
-        </span>
+      {/* 3 Research Missions */}
+      <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono">
+        <div className="p-1.5 rounded-lg bg-black/40 border border-white/5">
+          <span className="block text-amber-300 font-bold truncate">1. ĐỊNH LƯỢNG</span>
+          <span className="text-[9px] text-[#d3c5ac]">Biến vĩ mô</span>
+        </div>
+        <div className="p-1.5 rounded-lg bg-black/40 border border-white/5">
+          <span className="block text-[#4cd7f6] font-bold truncate">2. DỰ BÁO</span>
+          <span className="text-[9px] text-[#d3c5ac]">Cú sốc giá</span>
+        </div>
+        <div className="p-1.5 rounded-lg bg-black/40 border border-white/5">
+          <span className="block text-[#71fdbf] font-bold truncate">3. NHẬN DIỆN</span>
+          <span className="text-[9px] text-[#d3c5ac]">Siêu chu kỳ</span>
+        </div>
       </div>
     </div>
   );
