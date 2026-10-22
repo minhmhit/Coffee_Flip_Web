@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"components\\\\FlipBook\\\\FlipBookContainer.tsx -> ./BookEngine\":{\"id\":\"components\\\\FlipBook\\\\FlipBookContainer.tsx -> ./BookEngine\",\"files\":[\"static/chunks/_app-pages-browser_src_components_FlipBook_BookEngine_tsx.js\"]}}"
