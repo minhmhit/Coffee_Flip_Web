@@ -32,12 +32,16 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
   children,
   totalPages = 24,
 }) => {
-  const bookRef = useRef<BookEngineRef>(null);
+  const bookRef = useRef<BookEngineRef | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [scale, setScale] = useState<number>(1);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
   const [hasCelebrated, setHasCelebrated] = useState<boolean>(false);
+
+  const handleInitEngine = useCallback((engine: BookEngineRef) => {
+    bookRef.current = engine;
+  }, []);
 
   // Zoom Lightbox Modal State
   const [zoomImage, setZoomImage] = useState<{
@@ -206,6 +210,7 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
           >
             <DynamicBookEngine
               ref={bookRef}
+              onInitEngine={handleInitEngine}
               onPageChange={handlePageChange}
               initialPage={0}
             >
