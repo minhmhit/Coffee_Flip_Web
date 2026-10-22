@@ -56,13 +56,13 @@ export const Spread01Right: React.FC = () => {
         </div>
       </div>
 
-      {/* Actual vs Fitted Figure Preview */}
-      <div className="relative flex-1 min-h-[150px] rounded-xl overflow-hidden border border-white/10 bg-black/40">
+      {/* Actual vs Fitted Figure Preview - Enlarged to fill space */}
+      <div className="relative w-full h-[270px] rounded-xl overflow-hidden border border-amber-400/30 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex items-center justify-center">
         <Image
           src="/images/fig05_actual_vs_fitted.png"
           alt="Độ Khớp Mô Hình OLS: Actual vs Fitted (R2 = 92.53%)"
           fill
-          className="object-contain p-2"
+          className="object-contain p-1"
           priority
         />
       </div>

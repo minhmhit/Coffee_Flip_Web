@@ -61,13 +61,13 @@ export const Spread01Left: React.FC = () => {
         </div>
       </div>
 
-      {/* Timeseries Figure Preview */}
-      <div className="relative flex-1 min-h-[150px] rounded-xl overflow-hidden border border-white/10 bg-black/40">
+      {/* Timeseries Figure Preview - Enlarged to fill space */}
+      <div className="relative w-full h-[270px] rounded-xl overflow-hidden border border-amber-400/30 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex items-center justify-center">
         <Image
           src="/images/fig01_timeseries_overview.png"
           alt="Tổng quan 153 Tháng Giá Cà Phê Tây Nguyên (2014-2026)"
           fill
-          className="object-contain p-2"
+          className="object-contain p-1"
           priority
         />
       </div>

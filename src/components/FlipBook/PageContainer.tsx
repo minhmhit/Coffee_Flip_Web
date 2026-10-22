@@ -65,8 +65,8 @@ export const PageContainer = forwardRef<HTMLDivElement, PageContainerProps>(
         {/* Main Content Area */}
         <main
           className={clsx(
-            "relative z-20 flex-1 flex flex-col overflow-hidden",
-            isCover ? "p-0" : "p-6"
+            "relative z-20 flex-1 flex flex-col overflow-hidden min-h-0",
+            isCover ? "p-0" : "px-6 py-4"
           )}
         >
           {children}
