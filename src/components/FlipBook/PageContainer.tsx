@@ -35,7 +35,7 @@ export const PageContainer = forwardRef<HTMLDivElement, PageContainerProps>(
         ref={ref}
         data-density={isCover ? "hard" : "soft"}
         className={clsx(
-          "relative w-[540px] h-[720px] select-none overflow-hidden bg-espresso-surface text-cream-text flex flex-col justify-between",
+          "relative w-[540px] h-[720px] select-none overflow-hidden bg-espresso-surface text-cream-text",
           // Spine shadow simulation
           isLeft ? "book-spine-left" : "book-spine-right",
           // Outer subtle gold foil border
@@ -49,9 +49,9 @@ export const PageContainer = forwardRef<HTMLDivElement, PageContainerProps>(
         {/* Subtle Ambient Grain & Inner Bevel */}
         <div className="pointer-events-none absolute inset-0 paper-vignette opacity-70 z-10" />
 
-        {/* Dynamic Header Ribbon (if not cover) */}
+        {/* Dynamic Header Ribbon - Fixed to Top */}
         {!isCover && headerTitle && (
-          <header className="relative z-20 flex items-center justify-between px-6 pt-5 pb-2 text-[10px] uppercase font-mono tracking-wider border-b border-white/5">
+          <header className="absolute top-0 left-0 right-0 h-[44px] z-30 flex items-center justify-between px-6 text-[10px] uppercase font-mono tracking-wider border-b border-white/5 bg-espresso-surface/85 backdrop-blur-sm">
             <span className="text-gold-primary font-semibold flex items-center gap-2">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-gold-primary animate-pulse" />
               {chapterBadge || "DA-SGU · KDD 2026"}
@@ -62,19 +62,25 @@ export const PageContainer = forwardRef<HTMLDivElement, PageContainerProps>(
           </header>
         )}
 
-        {/* Main Content Area */}
+        {/* Main Content Area - Fixed between Top Ribbon and Bottom Footer */}
         <main
           className={clsx(
-            "relative z-20 flex-1 flex flex-col overflow-hidden min-h-0",
-            isCover ? "p-0" : "px-6 py-4"
+            "absolute left-0 right-0 z-20 overflow-hidden flex flex-col justify-between",
+            isCover
+              ? "inset-0 p-0"
+              : clsx(
+                  "px-6 py-3.5",
+                  headerTitle ? "top-[44px]" : "top-0",
+                  showFooter ? "bottom-[42px]" : "bottom-0"
+                )
           )}
         >
           {children}
         </main>
 
-        {/* Footer Ribbon with Page Number */}
+        {/* Footer Ribbon with Page Number - Fixed Strictly to Bottom */}
         {showFooter && (
-          <footer className="relative z-20 flex items-center justify-between px-6 py-3 border-t border-white/5 text-[10px] font-mono text-cream-muted/60">
+          <footer className="absolute bottom-0 left-0 right-0 h-[42px] z-30 flex items-center justify-between px-6 border-t border-white/5 text-[10px] font-mono text-cream-muted/60 bg-espresso-surface/85 backdrop-blur-sm">
             {isLeft ? (
               <>
                 <span className="font-bold text-gold-primary tracking-widest">
