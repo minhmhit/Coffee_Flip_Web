@@ -10,7 +10,6 @@ import React, {
 import HTMLFlipBook from "react-pageflip";
 import { playPageFlipSound } from "@/lib/audio";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const FlipBook = HTMLFlipBook as any;
 
 export interface BookEngineRef {
@@ -29,7 +28,6 @@ interface BookEngineProps {
 
 export const BookEngine = forwardRef<BookEngineRef, BookEngineProps>(
   ({ children, onPageChange, initialPage = 0 }, ref) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const flipBookRef = useRef<any>(null);
     const [isMobile, setIsMobile] = useState<boolean>(false);
     const [mounted, setMounted] = useState<boolean>(false);
@@ -91,9 +89,9 @@ export const BookEngine = forwardRef<BookEngineRef, BookEngineProps>(
           height={720}
           size="fixed"
           minWidth={320}
-          maxWidth={600}
+          maxWidth={540}
           minHeight={450}
-          maxHeight={800}
+          maxHeight={720}
           maxShadowOpacity={0.8}
           showCover={true}
           mobileScrollSupport={false}

@@ -2,13 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Sunlit Harvest Glass & Espresso Lumina System */
 :root {
-  --bg-primary: #1b110b;
-  --bg-surface: #261912;
+  --bg-primary: #fff8f5;
+  --bg-surface: #ffeadf;
   --color-gold: #fbbf24;
-  --color-cyan: #4cd7f6;
-  --color-emerald: #71fdbf;
-  --color-ruby: #f87171;
+  --color-cyan: #00687a;
+  --color-emerald: #006c49;
+  --color-ruby: #ba1a1a;
+  --text-dark: #241913;
   --text-cream: #f3ded4;
 }
 
@@ -20,13 +22,12 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden !important;
-  background-color: #1b110b;
-  color: #f3ded4;
+  background-color: #fff8f5;
+  color: #241913;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Utilities for FlipBook Paper Effect */
 @layer utilities {
   .perspective-1500 {
     perspective: 1500px;
@@ -40,34 +41,18 @@ body {
   
   /* Book Spine Shadows & Crease */
   .book-spine-left {
-    box-shadow: inset -18px 0 24px -10px rgba(0, 0, 0, 0.65),
-                inset -3px 0 6px rgba(0, 0, 0, 0.4);
+    box-shadow: inset -18px 0 24px -10px rgba(0, 0, 0, 0.75),
+                inset -3px 0 6px rgba(0, 0, 0, 0.5);
   }
 
   .book-spine-right {
-    box-shadow: inset 18px 0 24px -10px rgba(0, 0, 0, 0.65),
-                inset 3px 0 6px rgba(0, 0, 0, 0.4);
-  }
-
-  /* Glassmorphism Panels */
-  .glass-panel {
-    background: rgba(36, 25, 19, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(251, 191, 36, 0.16);
-  }
-
-  .glass-dock {
-    background: rgba(27, 17, 11, 0.88);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(251, 191, 36, 0.22);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(251, 191, 36, 0.1);
+    box-shadow: inset 18px 0 24px -10px rgba(0, 0, 0, 0.75),
+                inset 3px 0 6px rgba(0, 0, 0, 0.5);
   }
 
   /* Paper Texture Vignette */
   .paper-vignette {
-    box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.35);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
   }
 
   /* Gold Metallic Text */
@@ -76,30 +61,16 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-
-  .text-cyan-gradient {
-    background: linear-gradient(135deg, #acedff 0%, #4cd7f6 60%, #0284c7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .text-emerald-gradient {
-    background: linear-gradient(135deg, #a7f3d0 0%, #71fdbf 60%, #059669 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
 }
 
-/* StPageFlip Canvas adjustments */
+/* StPageFlip Canvas and DOM placement */
 .stf__parent {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: auto !important;
+  margin: 0 auto !important;
 }
 
 .stf__wrapper {
-  box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.9), 0 0 50px rgba(251, 191, 36, 0.08) !important;
+  margin: 0 auto !important;
+  box-shadow: 0 30px 70px -15px rgba(24, 14, 8, 0.55), 0 0 45px rgba(251, 191, 36, 0.12) !important;
   border-radius: 6px !important;
 }
 
