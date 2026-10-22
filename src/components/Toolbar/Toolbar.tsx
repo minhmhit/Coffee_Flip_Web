@@ -47,25 +47,10 @@ export const Toolbar: React.FC<ToolbarProps> = ({
 
     document.addEventListener("fullscreenchange", handleFullscreenChange);
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") onPrevPage();
-      if (e.key === "ArrowRight") onNextPage();
-      if (e.key === "Home") onFirstPage();
-      if (e.key === "End") onLastPage();
-      if (e.key === "Escape") setIsTocOpen(false);
-      if (e.key === "m" || e.key === "M") {
-        const next = toggleSound();
-        setSoundOn(next);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
     return () => {
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
-      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [onFirstPage, onLastPage, onNextPage, onPrevPage]);
+  }, []);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -128,7 +113,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             {currentPage + 1}
           </span>
           <span className="text-white/40">/</span>
-          <span>{totalPages > 0 ? totalPages : 4}</span>
+          <span>{totalPages > 0 ? totalPages : 24}</span>
         </div>
 
         {/* Next / Last Controls */}
@@ -169,7 +154,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         <button
           onClick={toggleFullscreen}
           className="p-2 rounded-full text-[#d3c5ac] hover:text-amber-300 hover:bg-white/10 transition-colors"
-          title={isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"}
+          title={isFullscreen ? "Thoát toàn màn hình (F)" : "Toàn màn hình (F)"}
         >
           {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
         </button>

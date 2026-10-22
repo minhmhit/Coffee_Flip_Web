@@ -5,6 +5,10 @@ import dynamic from "next/dynamic";
 import { BookEngineRef } from "./BookEngine";
 import { Toolbar } from "@/components/Toolbar/Toolbar";
 import { PROJECT_INFO } from "@/constants/spreadsData";
+import { ImageModal } from "./ImageModal";
+import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
+import { triggerCelebrationConfetti } from "@/lib/confetti";
+import { toggleSound } from "@/lib/audio";
 
 // Dynamic import of BookEngine with ssr: false
 const DynamicBookEngine = dynamic(() => import("./BookEngine"), {
@@ -26,13 +30,21 @@ interface FlipBookStageProps {
 
 export const FlipBookStage: React.FC<FlipBookStageProps> = ({
   children,
-  totalPages = 4,
+  totalPages = 24,
 }) => {
   const bookRef = useRef<BookEngineRef>(null);
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [scale, setScale] = useState<number>(1);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
+  const [hasCelebrated, setHasCelebrated] = useState<boolean>(false);
+
+  // Zoom Lightbox Modal State
+  const [zoomImage, setZoomImage] = useState<{
+    src: string;
+    alt: string;
+    title?: string;
+  } | null>(null);
 
   // Responsive scale & viewport fitting
   const handleResize = useCallback(() => {
@@ -66,10 +78,7 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
     return () => window.removeEventListener("resize", handleResize);
   }, [handleResize]);
 
-  // Centering translation calculation:
-  // - Cover (Page 0): Shift left by half page width (-270px) so right page lands at center
-  // - Back Cover (Page total-1): Shift right by half page width (+270px) so left page lands at center
-  // - Spreads: Shift is 0 (spread spine is centered)
+  // Centering translation calculation
   const isFrontCover = currentPage === 0;
   const isBackCover = currentPage >= totalPages - 1;
 
@@ -82,28 +91,88 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
     }
   }
 
-  const handleNextPage = () => {
+  const handleNextPage = useCallback(() => {
     bookRef.current?.flipNext();
-  };
+  }, []);
 
-  const handlePrevPage = () => {
+  const handlePrevPage = useCallback(() => {
     bookRef.current?.flipPrev();
-  };
+  }, []);
 
-  const handleFirstPage = () => {
+  const handleFirstPage = useCallback(() => {
     bookRef.current?.flip(0);
-  };
+  }, []);
 
-  const handleLastPage = () => {
+  const handleLastPage = useCallback(() => {
     bookRef.current?.flip(totalPages - 1);
-  };
+  }, [totalPages]);
 
-  const handleJumpToPage = (targetPageIndex: number) => {
+  const handleJumpToPage = useCallback((targetPageIndex: number) => {
     bookRef.current?.flip(targetPageIndex);
-  };
+  }, []);
 
+  const handleToggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }, []);
+
+  const handleToggleMute = useCallback(() => {
+    toggleSound();
+  }, []);
+
+  // Keyboard navigation hook
+  useKeyboardNavigation({
+    onNextPage: handleNextPage,
+    onPrevPage: handlePrevPage,
+    onFirstPage: handleFirstPage,
+    onLastPage: handleLastPage,
+    onToggleFullscreen: handleToggleFullscreen,
+    onToggleMute: handleToggleMute,
+    disabled: !!zoomImage,
+  });
+
+  // Page change handler & confetti trigger on final spread
   const handlePageChange = (pageIndex: number) => {
     setCurrentPage(pageIndex);
+
+    // Trigger golden confetti celebration on reaching the final spreads (pages 21+)
+    if (pageIndex >= totalPages - 3 && !hasCelebrated) {
+      setHasCelebrated(true);
+      triggerCelebrationConfetti();
+    }
+  };
+
+  // Event delegation for clicking any chart image to zoom
+  const handleStageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    const img =
+      (target.tagName === "IMG" ? (target as HTMLImageElement) : null) ||
+      target.closest("img");
+
+    if (img && img.src) {
+      const src = img.getAttribute("src") || img.src;
+      const alt =
+        img.getAttribute("alt") || img.alt || "Biểu đồ phân tích dữ liệu";
+
+      // Ignore full-bleed cover templates from zoom
+      if (
+        src.includes("cover_front_template") ||
+        src.includes("cover_back_template") ||
+        src.includes("cover_inside_intro_template") ||
+        src.includes("bg_coffee_plantation")
+      ) {
+        return;
+      }
+
+      setZoomImage({
+        src,
+        alt,
+        title: alt,
+      });
+    }
   };
 
   return (
@@ -121,8 +190,11 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
         </div>
       </header>
 
-      {/* Book Stage Container with Auto-Scale and Centering Shift */}
-      <main className="relative z-20 flex items-center justify-center w-full h-full overflow-hidden">
+      {/* Book Stage Container with Auto-Scale, Centering Shift & Click-to-Zoom */}
+      <main
+        className="relative z-20 flex items-center justify-center w-full h-full overflow-hidden"
+        onClick={handleStageClick}
+      >
         {mounted && (
           <div
             className="flex items-center justify-center will-change-transform"
@@ -152,6 +224,15 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
         onNextPage={handleNextPage}
         onLastPage={handleLastPage}
         onJumpToPage={handleJumpToPage}
+      />
+
+      {/* Lightbox Zoom Modal for Any Clicked Chart */}
+      <ImageModal
+        isOpen={!!zoomImage}
+        src={zoomImage?.src || null}
+        alt={zoomImage?.alt || null}
+        title={zoomImage?.title}
+        onClose={() => setZoomImage(null)}
       />
     </div>
   );

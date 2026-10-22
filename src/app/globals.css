@@ -77,3 +77,15 @@ body {
 .stf__block {
   border-radius: 6px !important;
 }
+
+/* Zoomable Charts Interactive Hover Indicator */
+main .relative.bg-white img,
+main img:not([alt*="Artwork"]):not([alt*="Template"]) {
+  cursor: zoom-in;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+main .relative.bg-white:hover {
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.45) !important;
+  border-color: rgba(251, 191, 36, 0.7) !important;
+}
