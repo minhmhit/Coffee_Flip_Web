@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useCallback } from "react";
+import React, { useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import { X, ZoomIn, Download, ExternalLink } from "lucide-react";
+import { X, ZoomIn, ExternalLink, MousePointer } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export interface ImageModalProps {
@@ -20,6 +20,8 @@ export const ImageModal: React.FC<ImageModalProps> = ({
   title,
   onClose,
 }) => {
+  const leaveTimerRef = useRef<NodeJS.Timeout | null>(null);
+
   // Close on Escape key
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -40,8 +42,34 @@ export const ImageModal: React.FC<ImageModalProps> = ({
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
+      if (leaveTimerRef.current) {
+        clearTimeout(leaveTimerRef.current);
+      }
     };
   }, [isOpen, handleKeyDown]);
+
+  const handleModalMouseEnter = () => {
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+  };
+
+  const handleModalMouseLeave = () => {
+    // When cursor leaves the enlarged modal window, close after 280ms grace period
+    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+    leaveTimerRef.current = setTimeout(() => {
+      onClose();
+    }, 280);
+  };
+
+  const handleBackdropMouseEnter = () => {
+    // When cursor moves into the backdrop outside the modal window, close after 180ms
+    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+    leaveTimerRef.current = setTimeout(() => {
+      onClose();
+    }, 180);
+  };
 
   if (!isOpen || !src) return null;
 
@@ -53,19 +81,22 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.2 }}
           className="absolute inset-0 bg-[#253538]/60 backdrop-blur-md cursor-pointer"
           onClick={onClose}
+          onMouseEnter={handleBackdropMouseEnter}
         />
 
         {/* Modal Window Container */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 15 }}
+          initial={{ opacity: 0, scale: 0.94, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.92, y: 15 }}
-          transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative z-10 flex flex-col max-w-5xl w-full max-h-[92vh] bg-ivory-base border border-slate-border rounded-2xl shadow-modal-elevated overflow-hidden text-teal-slate"
+          exit={{ opacity: 0, scale: 0.94, y: 12 }}
+          transition={{ type: "spring", damping: 28, stiffness: 350 }}
+          className="relative z-10 flex flex-col max-w-5xl w-full max-h-[92vh] bg-ivory-base border border-slate-border rounded-2xl shadow-modal-elevated overflow-hidden text-teal-slate image-modal-window"
           onClick={(e) => e.stopPropagation()}
+          onMouseEnter={handleModalMouseEnter}
+          onMouseLeave={handleModalMouseLeave}
         >
           {/* Top Bar Header */}
           <div className="flex items-center justify-between px-5 py-3 border-b border-[#606B70]/15 bg-ivory-surface">
@@ -77,8 +108,11 @@ export const ImageModal: React.FC<ImageModalProps> = ({
                 <h4 className="font-serif font-bold text-sm text-deep-forest line-clamp-1">
                   {title || alt || "Chi Tiết Biểu Đồ Phân Tích KDD"}
                 </h4>
-                <span className="font-sans text-[10px] text-primary-slate">
-                  Độ phân giải cao · Bấm Esc hoặc click ngoài để đóng
+                <span className="font-sans text-[10px] text-primary-slate flex items-center gap-1.5 mt-0.5">
+                  <span className="inline-flex items-center gap-1 text-deep-forest font-medium bg-sage-light px-1.5 py-0.5 rounded border border-sage-accent/30">
+                    <MousePointer className="w-2.5 h-2.5" /> Rê chuột ra ngoài để tự thu nhỏ
+                  </span>
+                  <span>· Bấm Esc hoặc click ngoài để đóng</span>
                 </span>
               </div>
             </div>

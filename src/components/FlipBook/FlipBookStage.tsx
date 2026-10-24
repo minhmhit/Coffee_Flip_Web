@@ -150,8 +150,64 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
     }
   };
 
-  // Event delegation for clicking any chart image to zoom
-  const handleStageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const hoverTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Check if image is a full-bleed cover/background rather than an analytical chart
+  const isCoverOrTemplateImage = (src: string) => {
+    return (
+      src.includes("cover_front_template") ||
+      src.includes("cover_back_template") ||
+      src.includes("cover_inside_intro_template") ||
+      src.includes("bg_coffee_plantation")
+    );
+  };
+
+  // Auto-zoom when hovering over any chart image for ~180ms
+  const handlePointerOver = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const target = e.target as HTMLElement;
+      const img =
+        (target.tagName === "IMG" ? (target as HTMLImageElement) : null) ||
+        target.closest("img");
+
+      if (img && img.src) {
+        const src = img.getAttribute("src") || img.src;
+        if (isCoverOrTemplateImage(src)) return;
+
+        if (zoomImage && zoomImage.src === src) return;
+
+        if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+        hoverTimerRef.current = setTimeout(() => {
+          const alt =
+            img.getAttribute("alt") || img.alt || "Biểu đồ phân tích dữ liệu";
+          setZoomImage({
+            src,
+            alt,
+            title: alt,
+          });
+        }, 180);
+      }
+    },
+    [zoomImage]
+  );
+
+  const handlePointerOut = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const related = e.relatedTarget as HTMLElement | null;
+      if (related && (related.tagName === "IMG" || related.closest("img"))) {
+        return;
+      }
+
+      if (hoverTimerRef.current) {
+        clearTimeout(hoverTimerRef.current);
+        hoverTimerRef.current = null;
+      }
+    },
+    []
+  );
+
+  // Capture phase interceptor: Stop propagation so StPageFlip does NOT flip the page on laptop/desktop!
+  const handleChartCapture = useCallback((e: React.SyntheticEvent) => {
     const target = e.target as HTMLElement;
     const img =
       (target.tagName === "IMG" ? (target as HTMLImageElement) : null) ||
@@ -159,26 +215,23 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
 
     if (img && img.src) {
       const src = img.getAttribute("src") || img.src;
-      const alt =
-        img.getAttribute("alt") || img.alt || "Biểu đồ phân tích dữ liệu";
+      if (isCoverOrTemplateImage(src)) return;
 
-      // Ignore full-bleed cover templates from zoom
-      if (
-        src.includes("cover_front_template") ||
-        src.includes("cover_back_template") ||
-        src.includes("cover_inside_intro_template") ||
-        src.includes("bg_coffee_plantation")
-      ) {
-        return;
+      // Halt propagation immediately before StPageFlip receives mousedown/pointerdown/click
+      e.stopPropagation();
+
+      if (e.type === "click") {
+        if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+        const alt =
+          img.getAttribute("alt") || img.alt || "Biểu đồ phân tích dữ liệu";
+        setZoomImage({
+          src,
+          alt,
+          title: alt,
+        });
       }
-
-      setZoomImage({
-        src,
-        alt,
-        title: alt,
-      });
     }
-  };
+  }, []);
 
   return (
     <div className="relative w-screen h-screen overflow-hidden flex flex-col items-center justify-center select-none bg-transparent">
@@ -221,10 +274,14 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
         </div>
       </header>
 
-      {/* Book Stage Container with Auto-Scale, Centering Shift & Click-to-Zoom */}
+      {/* Book Stage Container with Auto-Scale, Centering Shift & Hover-to-Zoom */}
       <main
         className="relative z-20 flex items-center justify-center w-full h-full overflow-hidden"
-        onClick={handleStageClick}
+        onPointerOver={handlePointerOver}
+        onPointerOut={handlePointerOut}
+        onPointerDownCapture={handleChartCapture}
+        onMouseDownCapture={handleChartCapture}
+        onClickCapture={handleChartCapture}
       >
         {mounted && (
           <div
