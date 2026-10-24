@@ -54,7 +54,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="absolute inset-0 bg-black/85 backdrop-blur-md cursor-pointer"
+          className="absolute inset-0 bg-[#253538]/60 backdrop-blur-md cursor-pointer"
           onClick={onClose}
         />
 
@@ -64,20 +64,20 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 15 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative z-10 flex flex-col max-w-5xl w-full max-h-[92vh] bg-[#221610]/95 border border-amber-400/40 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
+          className="relative z-10 flex flex-col max-w-5xl w-full max-h-[92vh] bg-ivory-base border border-slate-border rounded-2xl shadow-modal-elevated overflow-hidden text-teal-slate"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Top Bar Header */}
-          <div className="flex items-center justify-between px-5 py-3 border-b border-amber-400/20 bg-black/40">
+          <div className="flex items-center justify-between px-5 py-3 border-b border-[#606B70]/15 bg-ivory-surface">
             <div className="flex items-center gap-2.5">
-              <span className="p-1.5 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30">
+              <span className="p-1.5 rounded-lg bg-sage-light text-deep-forest border border-sage-accent/30">
                 <ZoomIn className="w-4 h-4" />
               </span>
               <div>
-                <h4 className="font-sans font-bold text-sm text-[#fff1ea] line-clamp-1">
+                <h4 className="font-serif font-bold text-sm text-deep-forest line-clamp-1">
                   {title || alt || "Chi Tiết Biểu Đồ Phân Tích KDD"}
                 </h4>
-                <span className="font-mono text-[10px] text-[#d3c5ac]/70">
+                <span className="font-sans text-[10px] text-primary-slate">
                   Độ phân giải cao · Bấm Esc hoặc click ngoài để đóng
                 </span>
               </div>
@@ -88,14 +88,14 @@ export const ImageModal: React.FC<ImageModalProps> = ({
                 href={src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#d3c5ac] hover:text-white transition-colors"
+                className="p-2 rounded-lg bg-[#606B70]/10 hover:bg-[#606B70]/20 text-primary-slate hover:text-deep-forest transition-colors"
                 title="Mở trong tab mới"
               >
                 <ExternalLink className="w-4 h-4" />
               </a>
               <button
                 onClick={onClose}
-                className="p-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 hover:text-white border border-rose-500/30 transition-colors"
+                className="p-2 rounded-lg bg-alert-rose/10 hover:bg-alert-rose/25 text-alert-rose border border-alert-rose/30 transition-colors"
                 title="Đóng (Esc)"
               >
                 <X className="w-4 h-4" />
@@ -104,7 +104,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           </div>
 
           {/* Central Image Showcase */}
-          <div className="relative flex-1 min-h-[380px] max-h-[72vh] p-3 sm:p-5 flex items-center justify-center bg-white/95 overflow-hidden">
+          <div className="relative flex-1 min-h-[380px] max-h-[72vh] p-3 sm:p-5 flex items-center justify-center bg-white overflow-hidden">
             <div className="relative w-full h-full min-h-[360px] flex items-center justify-center">
               <Image
                 src={src}
@@ -118,12 +118,12 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           </div>
 
           {/* Bottom Caption Bar */}
-          <div className="px-5 py-2.5 border-t border-amber-400/20 bg-black/50 flex items-center justify-between text-xs font-mono">
-            <span className="text-amber-300 truncate max-w-xl">
+          <div className="px-5 py-2.5 border-t border-[#606B70]/15 bg-ivory-surface flex items-center justify-between text-xs font-mono">
+            <span className="text-teal-slate truncate max-w-xl font-sans text-xs">
               📊 {alt || "Mô hình định lượng dữ liệu cà phê Tây Nguyên (2014 – 2026)"}
             </span>
-            <span className="text-[#d3c5ac]/60 text-[10px] hidden sm:inline">
-              DA-SGU KDD LAB · SUNLIT HARVEST
+            <span className="text-primary-slate text-[10px] font-sans hidden sm:inline uppercase tracking-wider">
+              DA-SGU KDD LAB · IVORY SLATE ACADEMIC
             </span>
           </div>
         </motion.div>

@@ -146,8 +146,8 @@ export const BookEngine = forwardRef<BookEngineRef, BookEngineProps>(
 
     if (!mounted) {
       return (
-        <div className="flex items-center justify-center w-[1080px] h-[720px] bg-espresso-surface/50 rounded-lg border border-espresso-border text-gold-primary animate-pulse font-mono text-sm">
-          Đang khởi tạo Espresso Lumina Book Engine...
+        <div className="flex items-center justify-center w-[1080px] h-[720px] bg-ivory-base/80 rounded-lg border border-slate-border text-primary-slate animate-pulse font-sans text-sm">
+          Đang khởi tạo Ivory Slate Academic Book Engine...
         </div>
       );
     }
