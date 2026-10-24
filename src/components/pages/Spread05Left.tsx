@@ -8,94 +8,93 @@ export const Spread05Left: React.FC = () => {
       {/* Chapter Title Badge */}
       <div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
+          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sage-light text-deep-forest border border-sage-accent/30">
             SPREAD 05 · CHAPTER 5
           </span>
-          <span className="text-[10px] font-mono text-[#d3c5ac]">
+          <span className="text-[10px] font-sans uppercase tracking-wider text-primary-slate font-medium">
             KHÁM BỆNH KINH TẾ LƯỢNG
           </span>
         </div>
-        <h3 className="font-sans font-bold text-base text-[#f3ded4] mt-1 leading-snug">
+        <h3 className="font-serif font-bold text-lg text-deep-forest mt-1.5 leading-snug">
           The 4 Guardrails: 4 Trụ Cột Gauss-Markov
         </h3>
-        <p className="text-xs text-[#d3c5ac] leading-relaxed">
-          Kiểm định nghiêm ngặt 4 giả định cốt lõi của OLS cổ điển để đảm bảo
-          tính không chệch và hiệu quả tối ưu (BLUE).
+        <p className="font-sans text-xs text-primary-slate italic leading-relaxed mt-0.5">
+          Kiểm định nghiêm ngặt 4 giả định cốt lõi của OLS cổ điển để đảm bảo tính không chệch và hiệu quả tối ưu (BLUE).
         </p>
       </div>
 
-      {/* 4 Guardrails 2x2 Grid - Compact */}
-      <div className="grid grid-cols-2 gap-1.5 text-xs">
+      {/* 4 Guardrails 2x2 Grid - Academic Surface Cards */}
+      <div className="grid grid-cols-2 gap-2 text-xs">
         {/* Guardrail 1: Linearity */}
-        <div className="p-2 rounded-xl bg-[#281d17]/85 border border-[#71fdbf]/30 flex items-center justify-between">
+        <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle flex items-center justify-between">
           <div>
-            <span className="text-[8.5px] font-mono text-[#d3c5ac] block">
-              1. TUYẾN TÍNH (LINEARITY)
+            <span className="text-[9px] font-sans font-medium text-primary-slate block uppercase tracking-wide">
+              1. Tuyến tính (Linearity)
             </span>
-            <span className="font-bold text-xs text-[#f3ded4] block">
+            <span className="font-mono font-bold text-xs text-deep-forest block tabular-nums mt-0.5">
               F = 487.43 (p &lt; 0.001)
             </span>
           </div>
-          <span className="px-1.5 py-0.5 rounded bg-[#71fdbf]/20 text-[#71fdbf] font-mono text-[8.5px] font-bold flex items-center gap-1 border border-[#71fdbf]/30">
-            <CheckCircle2 className="w-2.5 h-2.5" />
+          <span className="px-2 py-0.5 rounded-full bg-sage-light text-deep-forest font-mono text-[9px] font-bold flex items-center gap-1 border border-sage-accent/30 uppercase tracking-wider">
+            <CheckCircle2 className="w-2.5 h-2.5 text-sage-accent" />
             PASS
           </span>
         </div>
 
         {/* Guardrail 2: Normality */}
-        <div className="p-2 rounded-xl bg-[#281d17]/85 border border-[#71fdbf]/30 flex items-center justify-between">
+        <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle flex items-center justify-between">
           <div>
-            <span className="text-[8.5px] font-mono text-[#d3c5ac] block">
-              2. PHẦN DƯ CHUẨN (NORMALITY)
+            <span className="text-[9px] font-sans font-medium text-primary-slate block uppercase tracking-wide">
+              2. Phần dư chuẩn (Normality)
             </span>
-            <span className="font-bold text-xs text-[#f3ded4] block">
+            <span className="font-mono font-bold text-xs text-deep-forest block tabular-nums mt-0.5">
               Shapiro-Wilk p = 0.5096
             </span>
           </div>
-          <span className="px-1.5 py-0.5 rounded bg-[#71fdbf]/20 text-[#71fdbf] font-mono text-[8.5px] font-bold flex items-center gap-1 border border-[#71fdbf]/30">
-            <CheckCircle2 className="w-2.5 h-2.5" />
+          <span className="px-2 py-0.5 rounded-full bg-sage-light text-deep-forest font-mono text-[9px] font-bold flex items-center gap-1 border border-sage-accent/30 uppercase tracking-wider">
+            <CheckCircle2 className="w-2.5 h-2.5 text-sage-accent" />
             PASS
           </span>
         </div>
 
         {/* Guardrail 3: Multicollinearity */}
-        <div className="p-2 rounded-xl bg-[#281d17]/85 border border-[#71fdbf]/30 flex items-center justify-between">
+        <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle flex items-center justify-between">
           <div>
-            <span className="text-[8.5px] font-mono text-[#d3c5ac] block">
-              3. ĐA CỘNG TUYẾN (MULTICOLLIN)
+            <span className="text-[9px] font-sans font-medium text-primary-slate block uppercase tracking-wide">
+              3. Đa cộng tuyến (Multicollin)
             </span>
-            <span className="font-bold text-xs text-[#f3ded4] block">
+            <span className="font-mono font-bold text-xs text-deep-forest block tabular-nums mt-0.5">
               VIF max = 3.96 &lt;&lt; 10
             </span>
           </div>
-          <span className="px-1.5 py-0.5 rounded bg-[#71fdbf]/20 text-[#71fdbf] font-mono text-[8.5px] font-bold flex items-center gap-1 border border-[#71fdbf]/30">
-            <CheckCircle2 className="w-2.5 h-2.5" />
+          <span className="px-2 py-0.5 rounded-full bg-sage-light text-deep-forest font-mono text-[9px] font-bold flex items-center gap-1 border border-sage-accent/30 uppercase tracking-wider">
+            <CheckCircle2 className="w-2.5 h-2.5 text-sage-accent" />
             PASS
           </span>
         </div>
 
         {/* Guardrail 4: Heteroscedasticity */}
-        <div className="p-2 rounded-xl bg-[#281d17]/85 border border-rose-500/40 flex items-center justify-between">
+        <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle flex items-center justify-between">
           <div>
-            <span className="text-[8.5px] font-mono text-rose-300 block">
-              4. PHƯƠNG SAI THAY ĐỔI
+            <span className="text-[9px] font-sans font-medium text-alert-rose block uppercase tracking-wide">
+              4. Phương sai thay đổi
             </span>
-            <span className="font-bold text-xs text-[#f3ded4] block">
+            <span className="font-mono font-bold text-xs text-alert-rose block tabular-nums mt-0.5">
               Breusch-Pagan p &lt; 0.001
             </span>
           </div>
-          <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[8.5px] font-bold flex items-center gap-1 border border-rose-500/30">
-            <AlertTriangle className="w-2.5 h-2.5" />
+          <span className="px-2 py-0.5 rounded-full bg-rose-light text-alert-rose font-mono text-[9px] font-bold flex items-center gap-1 border border-alert-rose/30 uppercase tracking-wider">
+            <AlertTriangle className="w-2.5 h-2.5 text-alert-rose" />
             VIOLATED
           </span>
         </div>
       </div>
 
-      {/* 3 Diagnostic Figures Grid - Explicit Height on Image Containers */}
-      <div className="grid grid-cols-3 gap-1.5 w-full">
+      {/* 3 Diagnostic Figures Grid */}
+      <div className="grid grid-cols-3 gap-2 w-full my-auto">
         {/* Figure 1: Histogram & KDE Normality */}
-        <div className="relative w-full h-[255px] rounded-xl overflow-hidden border border-[#71fdbf]/30 bg-white shadow-[0_4px_16px_rgba(0,0,0,0.3)] flex flex-col justify-between p-1">
-          <span className="text-[8px] font-mono font-bold text-slate-800 text-center block">
+        <div className="relative w-full h-[255px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex flex-col justify-between p-1.5">
+          <span className="text-[9px] font-sans font-bold text-deep-forest text-center block">
             Histogram &amp; Gauss KDE
           </span>
           <div className="relative w-full h-[225px]">
@@ -110,8 +109,8 @@ export const Spread05Left: React.FC = () => {
         </div>
 
         {/* Figure 2: Q-Q Plot Normality */}
-        <div className="relative w-full h-[255px] rounded-xl overflow-hidden border border-[#71fdbf]/30 bg-white shadow-[0_4px_16px_rgba(0,0,0,0.3)] flex flex-col justify-between p-1">
-          <span className="text-[8px] font-mono font-bold text-slate-800 text-center block">
+        <div className="relative w-full h-[255px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex flex-col justify-between p-1.5">
+          <span className="text-[9px] font-sans font-bold text-deep-forest text-center block">
             Normal Q-Q Plot
           </span>
           <div className="relative w-full h-[225px]">
@@ -126,8 +125,8 @@ export const Spread05Left: React.FC = () => {
         </div>
 
         {/* Figure 3: VIF Multicollinearity */}
-        <div className="relative w-full h-[255px] rounded-xl overflow-hidden border border-[#71fdbf]/30 bg-white shadow-[0_4px_16px_rgba(0,0,0,0.3)] flex flex-col justify-between p-1">
-          <span className="text-[8px] font-mono font-bold text-slate-800 text-center block">
+        <div className="relative w-full h-[255px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex flex-col justify-between p-1.5">
+          <span className="text-[9px] font-sans font-bold text-deep-forest text-center block">
             Hệ Số VIF &lt; 5.0
           </span>
           <div className="relative w-full h-[225px]">
@@ -143,12 +142,12 @@ export const Spread05Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-1.5 rounded-lg bg-[#332721]/90 border border-white/10 flex items-center justify-between text-[9.5px] font-mono">
-        <span className="text-[#d3c5ac] flex items-center gap-1">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#71fdbf]" />
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate flex items-center gap-1.5 font-medium">
+          <ShieldCheck className="w-3.5 h-3.5 text-sage-accent" />
           Kết luận chẩn đoán:
         </span>
-        <span className="text-amber-300 font-bold">
+        <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
           3 PASS · 1 VI PHẠM DO CÚ SỐC 2024–2026 · ĐÃ CHỮA BỆNH BẰNG WHITE HC3
         </span>
       </div>

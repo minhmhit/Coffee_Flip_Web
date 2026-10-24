@@ -9,15 +9,16 @@ import { ImageModal } from "./ImageModal";
 import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 import { triggerCelebrationConfetti } from "@/lib/confetti";
 import { toggleSound } from "@/lib/audio";
+import { ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
 
 // Dynamic import of BookEngine with ssr: false
 const DynamicBookEngine = dynamic(() => import("./BookEngine"), {
   ssr: false,
   loading: () => (
-    <div className="flex flex-col items-center justify-center w-[540px] md:w-[1080px] h-[720px] bg-[#261912]/80 rounded-2xl border border-amber-400/20 text-amber-300 gap-4 shadow-2xl">
-      <div className="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
-      <span className="font-mono text-xs tracking-wider uppercase font-semibold">
-        Đang khởi tạo Espresso Lumina Book Engine...
+    <div className="flex flex-col items-center justify-center w-[540px] md:w-[1080px] h-[720px] bg-ivory-base/90 rounded-2xl border border-slate-border text-teal-slate gap-4 shadow-book-dual">
+      <div className="w-10 h-10 border-4 border-sage-accent border-t-transparent rounded-full animate-spin" />
+      <span className="font-sans text-xs tracking-wider uppercase font-semibold text-primary-slate">
+        Đang khởi tạo Ivory Slate Academic Book Engine...
       </span>
     </div>
   ),
@@ -68,7 +69,7 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
     } else {
       // Dual spread view (1080 x 720)
       const availableW = vw - 48;
-      const availableH = vh - 130; // Room for top badge & bottom toolbar
+      const availableH = vh - 130; // Room for top bar & bottom toolbar
       const scaleW = availableW / 1080;
       const scaleH = availableH / 720;
       setScale(Math.min(scaleW, scaleH, 1));
@@ -149,8 +150,64 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
     }
   };
 
-  // Event delegation for clicking any chart image to zoom
-  const handleStageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const hoverTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Check if image is a full-bleed cover/background rather than an analytical chart
+  const isCoverOrTemplateImage = (src: string) => {
+    return (
+      src.includes("cover_front_template") ||
+      src.includes("cover_back_template") ||
+      src.includes("cover_inside_intro_template") ||
+      src.includes("bg_coffee_plantation")
+    );
+  };
+
+  // Auto-zoom when hovering over any chart image for ~180ms
+  const handlePointerOver = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const target = e.target as HTMLElement;
+      const img =
+        (target.tagName === "IMG" ? (target as HTMLImageElement) : null) ||
+        target.closest("img");
+
+      if (img && img.src) {
+        const src = img.getAttribute("src") || img.src;
+        if (isCoverOrTemplateImage(src)) return;
+
+        if (zoomImage && zoomImage.src === src) return;
+
+        if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+        hoverTimerRef.current = setTimeout(() => {
+          const alt =
+            img.getAttribute("alt") || img.alt || "Biểu đồ phân tích dữ liệu";
+          setZoomImage({
+            src,
+            alt,
+            title: alt,
+          });
+        }, 180);
+      }
+    },
+    [zoomImage]
+  );
+
+  const handlePointerOut = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const related = e.relatedTarget as HTMLElement | null;
+      if (related && (related.tagName === "IMG" || related.closest("img"))) {
+        return;
+      }
+
+      if (hoverTimerRef.current) {
+        clearTimeout(hoverTimerRef.current);
+        hoverTimerRef.current = null;
+      }
+    },
+    []
+  );
+
+  // Capture phase interceptor: Stop propagation so StPageFlip does NOT flip the page on laptop/desktop!
+  const handleChartCapture = useCallback((e: React.SyntheticEvent) => {
     const target = e.target as HTMLElement;
     const img =
       (target.tagName === "IMG" ? (target as HTMLImageElement) : null) ||
@@ -158,46 +215,73 @@ export const FlipBookStage: React.FC<FlipBookStageProps> = ({
 
     if (img && img.src) {
       const src = img.getAttribute("src") || img.src;
-      const alt =
-        img.getAttribute("alt") || img.alt || "Biểu đồ phân tích dữ liệu";
+      if (isCoverOrTemplateImage(src)) return;
 
-      // Ignore full-bleed cover templates from zoom
-      if (
-        src.includes("cover_front_template") ||
-        src.includes("cover_back_template") ||
-        src.includes("cover_inside_intro_template") ||
-        src.includes("bg_coffee_plantation")
-      ) {
-        return;
+      // Halt propagation immediately before StPageFlip receives mousedown/pointerdown/click
+      e.stopPropagation();
+
+      if (e.type === "click") {
+        if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+        const alt =
+          img.getAttribute("alt") || img.alt || "Biểu đồ phân tích dữ liệu";
+        setZoomImage({
+          src,
+          alt,
+          title: alt,
+        });
       }
-
-      setZoomImage({
-        src,
-        alt,
-        title: alt,
-      });
     }
-  };
+  }, []);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden flex flex-col items-center justify-center select-none">
-      {/* Top Header Badge */}
+    <div className="relative w-screen h-screen overflow-hidden flex flex-col items-center justify-center select-none bg-transparent">
+      {/* Top Academic Header Pill Bar (as featured in Academic Mockup) */}
       <header className="fixed top-3 left-6 z-40 flex items-center gap-3 select-none">
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 text-[#241913] border border-amber-900/15 backdrop-blur-xl shadow-md">
-          <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-          <span className="font-mono text-xs font-bold tracking-wider text-amber-900">
-            {PROJECT_INFO.lab}
-          </span>
-          <span className="text-[10px] text-amber-950/60 font-mono hidden sm:inline">
-            | {PROJECT_INFO.faculty}
-          </span>
+        <div className="flex items-center gap-3 px-4 py-2 rounded-xl sm:rounded-full bg-white/90 text-teal-slate border border-slate-border backdrop-blur-xl shadow-sm">
+          <div className="flex items-center gap-2">
+            <span className="p-1 rounded-full bg-sage-light text-deep-forest border border-sage-accent/30 flex items-center justify-center">
+              <GraduationCap className="w-3.5 h-3.5 text-deep-forest" />
+            </span>
+            <span className="font-serif font-bold text-xs tracking-normal text-deep-forest">
+              {PROJECT_INFO.lab}
+            </span>
+          </div>
+
+          <div className="w-px h-3.5 bg-[#606B70]/20" />
+
+          {/* Quick Page Stepper */}
+          <div className="flex items-center gap-1 font-mono text-xs text-primary-slate">
+            <button
+              onClick={handlePrevPage}
+              disabled={currentPage <= 0}
+              className="hover:text-deep-forest disabled:opacity-30 p-0.5"
+              title="Trang trước"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <span className="font-semibold text-teal-slate px-1">
+              {currentPage + 1} / {totalPages}
+            </span>
+            <button
+              onClick={handleNextPage}
+              disabled={currentPage >= totalPages - 1}
+              className="hover:text-deep-forest disabled:opacity-30 p-0.5"
+              title="Trang sau"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Book Stage Container with Auto-Scale, Centering Shift & Click-to-Zoom */}
+      {/* Book Stage Container with Auto-Scale, Centering Shift & Hover-to-Zoom */}
       <main
         className="relative z-20 flex items-center justify-center w-full h-full overflow-hidden"
-        onClick={handleStageClick}
+        onPointerOver={handlePointerOver}
+        onPointerOut={handlePointerOut}
+        onPointerDownCapture={handleChartCapture}
+        onMouseDownCapture={handleChartCapture}
+        onClickCapture={handleChartCapture}
       >
         {mounted && (
           <div

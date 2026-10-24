@@ -4,32 +4,32 @@ import { PROJECT_INFO } from "@/constants/spreadsData";
 
 export const CoverFront: React.FC = () => {
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-8 rounded-lg bg-gradient-to-br from-[#26160d] via-[#1a0f09] to-[#0f0805] text-[#fff8f5] border-2 border-amber-400/30 shadow-[0_28px_70px_rgba(24,14,8,0.5)]">
-      {/* Gold Ornamental Corner Accents */}
-      <span className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-amber-400/60 rounded-tl-sm pointer-events-none" />
-      <span className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-amber-400/60 rounded-tr-sm pointer-events-none" />
-      <span className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-amber-400/60 rounded-bl-sm pointer-events-none" />
-      <span className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-amber-400/60 rounded-br-sm pointer-events-none" />
+    <div className="relative w-full h-full flex flex-col justify-between p-8 rounded-lg bg-ivory-base text-teal-slate border-2 border-slate-border shadow-book-dual">
+      {/* Editorial Academic Corner Accents */}
+      <span className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-primary-slate/40 rounded-tl-xs pointer-events-none" />
+      <span className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-primary-slate/40 rounded-tr-xs pointer-events-none" />
+      <span className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-primary-slate/40 rounded-bl-xs pointer-events-none" />
+      <span className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-primary-slate/40 rounded-br-xs pointer-events-none" />
 
-      {/* Outer & Inner Embossed Margin Lines */}
-      <div className="absolute inset-4 rounded-xl border border-amber-400/20 pointer-events-none" />
-      <div className="absolute inset-5 rounded-lg border border-amber-400/10 pointer-events-none" />
+      {/* Embossed Margin Hairline Borders */}
+      <div className="absolute inset-4 rounded-xl border border-[#606B70]/20 pointer-events-none" />
+      <div className="absolute inset-5 rounded-lg border border-[#606B70]/10 pointer-events-none" />
 
       {/* Cover Header */}
       <div className="relative z-10 space-y-2 text-center pt-3">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase bg-amber-400/15 text-amber-300 border border-amber-400/30 font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase bg-sage-light text-deep-forest border border-sage-accent/30 font-bold">
+          <span className="w-1.5 h-1.5 rounded-full bg-sage-accent" />
           {PROJECT_INFO.lab} · {PROJECT_INFO.faculty}
         </span>
-        <p className="text-[11px] font-mono text-[#d3c5ac]">
+        <p className="font-serif italic text-xs text-primary-slate tracking-wide">
           CHUYÊN KHẢO KHÁM PHÁ TRI THỨC KDD 2026
         </p>
       </div>
 
       {/* Cover Center Content */}
       <div className="relative z-10 my-auto text-center space-y-4">
-        {/* Coffee Bean Matrix Hologram Art */}
-        <div className="w-24 h-24 mx-auto rounded-2xl bg-[#332219]/70 border border-amber-400/35 p-2 flex items-center justify-center shadow-[0_0_30px_rgba(251,191,36,0.2)]">
+        {/* Coffee Bean Matrix Artwork Frame */}
+        <div className="w-24 h-24 mx-auto rounded-2xl bg-white border border-slate-border p-2 flex items-center justify-center shadow-card-subtle">
           <Image
             src="/images/cover_front_template.png"
             alt="Cover Front Template"
@@ -41,40 +41,40 @@ export const CoverFront: React.FC = () => {
         </div>
 
         <div className="space-y-1.5">
-          <h1 className="font-sans font-extrabold text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 tracking-tight leading-none drop-shadow">
+          <h1 className="font-serif font-black text-3xl sm:text-4xl text-deep-forest tracking-tight leading-none">
             DATA DIARY
           </h1>
-          <h2 className="font-sans font-bold text-lg sm:text-xl text-[#f3ded4] tracking-wide">
+          <h2 className="font-serif font-bold text-lg sm:text-xl text-teal-slate tracking-wide">
             GIẢI MÃ CƠN SỐT GIÁ CÀ PHÊ
           </h2>
-          <p className="font-mono text-xs text-[#4cd7f6] tracking-widest font-semibold uppercase">
+          <p className="font-sans text-xs text-primary-slate tracking-widest font-semibold uppercase">
             TÂY NGUYÊN (2014 — 2026)
           </p>
         </div>
 
-        {/* 3 Key Metrics Pills */}
-        <div className="grid grid-cols-3 gap-2 pt-2 max-w-sm mx-auto">
-          <div className="p-2 rounded-xl bg-black/45 border border-white/10">
-            <span className="block font-mono font-bold text-amber-400 text-sm">
+        {/* 3 Key Metrics Pills - Ivory Slate Academic Cards */}
+        <div className="grid grid-cols-3 gap-2.5 pt-2 max-w-sm mx-auto">
+          <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle">
+            <span className="block font-mono font-bold text-deep-forest text-base tabular-nums">
               {PROJECT_INFO.totalMonths}
             </span>
-            <span className="text-[9px] font-mono text-[#d3c5ac] uppercase">
+            <span className="text-[10px] font-sans text-primary-slate uppercase font-medium">
               Tháng Data
             </span>
           </div>
-          <div className="p-2 rounded-xl bg-black/45 border border-white/10">
-            <span className="block font-mono font-bold text-[#71fdbf] text-sm">
+          <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle">
+            <span className="block font-mono font-bold text-sage-accent text-base tabular-nums">
               {PROJECT_INFO.olsR2}
             </span>
-            <span className="text-[9px] font-mono text-[#d3c5ac] uppercase">
+            <span className="text-[10px] font-sans text-primary-slate uppercase font-medium">
               OLS R²
             </span>
           </div>
-          <div className="p-2 rounded-xl bg-black/45 border border-white/10">
-            <span className="block font-mono font-bold text-[#4cd7f6] text-sm">
+          <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle">
+            <span className="block font-mono font-bold text-teal-slate text-base tabular-nums">
               {PROJECT_INFO.testMape}
             </span>
-            <span className="text-[9px] font-mono text-[#d3c5ac] uppercase">
+            <span className="text-[10px] font-sans text-primary-slate uppercase font-medium">
               Test MAPE
             </span>
           </div>
@@ -82,13 +82,13 @@ export const CoverFront: React.FC = () => {
       </div>
 
       {/* Cover Footer & Authors */}
-      <div className="relative z-10 pt-3 border-t border-white/10 text-center space-y-1.5">
-        <div className="flex items-center justify-center gap-4 text-[11px] font-mono text-[#d3c5ac]">
+      <div className="relative z-10 pt-3 border-t border-[#606B70]/15 text-center space-y-1.5">
+        <div className="flex items-center justify-center gap-4 text-xs font-sans text-teal-slate font-medium">
           <span>GVHD: {PROJECT_INFO.mentor}</span>
-          <span className="text-white/20">•</span>
+          <span className="text-primary-slate/40">•</span>
           <span>SVTH: {PROJECT_INFO.authors}</span>
         </div>
-        <p className="font-mono text-[10px] text-amber-400/80 font-medium">
+        <p className="font-sans text-[10px] text-primary-slate uppercase tracking-wider font-medium">
           NHẤP GÓC TRANG HOẶC DÙNG THANH ĐIỀU KHIỂN ĐỂ MỞ SÁCH ▶
         </p>
       </div>

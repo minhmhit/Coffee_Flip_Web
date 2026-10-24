@@ -1,105 +1,86 @@
 import React from "react";
-import { CheckCircle2, Cog, Coffee, BarChart3, ShieldCheck, FileSpreadsheet, Share2 } from "lucide-react";
+import { Coffee, ShieldCheck, Cog, BarChart3, CheckCircle2, FileSpreadsheet, Share2 } from "lucide-react";
 
 export const Spread02Left: React.FC = () => {
-  const pipelineSteps = [
+  const timelineSteps = [
     {
-      step: "01",
-      name: "CÀ PHÊ THÔ (DATA SELECTION)",
-      desc: "Thu thập 153 tháng liên tục (2014 - 2026) từ World Bank, ICE Futures & Bộ NN-PTNT.",
+      num: "01",
+      title: "CÀ PHÊ THÔ",
+      sub: "Data Selection: 153 tháng lịch sử World Bank, ICE Futures & Bộ NN-PTNT",
       icon: Coffee,
-      color: "text-amber-400 border-amber-400/30 bg-amber-400/10",
     },
     {
-      step: "02",
-      name: "SƠ CHẾ & LÀM SẠCH (PREPROCESSING)",
-      desc: "Kiểm định 3-Sigma: Z = 2.91 < 3.0σ. Dũng cảm giữ nguyên đỉnh giá thật 170.696 đ/kg.",
+      num: "02",
+      title: "SƠ CHẾ & LÀM SẠCH",
+      sub: "Preprocessing: Kiểm định 3-Sigma, dũng cảm giữ nguyên đỉnh giá thật 170.696 đ/kg",
       icon: ShieldCheck,
-      color: "text-[#71fdbf] border-[#71fdbf]/30 bg-[#71fdbf]/10",
     },
     {
-      step: "03",
-      name: "RANG XAY & BIẾN ĐỔI (TRANSFORMATION)",
-      desc: "Tạo độ trễ Lag1 quán tính, mã hóa One-Hot mùa vụ, chuẩn hóa StandardScaler.",
+      num: "03",
+      title: "RANG XAY & BIẾN ĐỔI",
+      sub: "Transformation: Tạo biến trễ Lag1 quán tính, One-Hot mùa vụ, chuẩn hóa StandardScaler",
       icon: Cog,
-      color: "text-[#4cd7f6] border-[#4cd7f6]/30 bg-[#4cd7f6]/10",
     },
     {
-      step: "04",
-      name: "PHỐI TRỘN CÔNG THỨC (DATA MINING)",
-      desc: "Hồi quy OLS Stepwise, Đa thức phi tuyến Parabol, Phân cụm K-Means & Cây CART.",
+      num: "04",
+      title: "PHỐI TRỘN CÔNG THỨC",
+      sub: "Data Mining: OLS Stepwise Backward, Đa thức Parabol, K-Means & Cây CART",
       icon: BarChart3,
-      color: "text-amber-300 border-amber-300/30 bg-amber-300/10",
     },
     {
-      step: "05",
-      name: "THỬ NẾM CUPPING (EVALUATION)",
-      desc: "Kiểm tra 4 giả định Gauss-Markov, xử lý vi phạm bằng White HC3, Benchmark 5 mô hình.",
+      num: "05",
+      title: "THỬ NẾM CUPPING",
+      sub: "Evaluation: Kiểm định 4 giả định Gauss-Markov, bảo vệ mô hình bằng White HC3",
       icon: CheckCircle2,
-      color: "text-[#71fdbf] border-[#71fdbf]/30 bg-[#71fdbf]/10",
     },
     {
-      step: "06",
-      name: "ĐÓNG GÓI THÀNH PHẨM (INTERPRETATION)",
-      desc: "Trích xuất 5 luật kinh doanh IF-THEN, khuyến nghị sinh kế cho Minh IT & Bảy Lực Điền.",
+      num: "06",
+      title: "ĐÓNG GÓI THÀNH PHẨM",
+      sub: "Interpretation: Trích xuất 5 luật kinh doanh IF-THEN, khuyến nghị sinh kế thực tiễn",
       icon: FileSpreadsheet,
-      color: "text-[#4cd7f6] border-[#4cd7f6]/30 bg-[#4cd7f6]/10",
     },
     {
-      step: "07",
-      name: "THƯỞNG THỨC (DEPLOYMENT)",
-      desc: "Đóng gói ứng dụng Web FlipBook 3D tương tác đa nền tảng phong cách Sunlit Harvest.",
+      num: "07",
+      title: "THƯỞNG THỨC",
+      sub: "Deployment: Web FlipBook tương tác chuyên khảo chuẩn tạp chí khoa học quốc tế",
       icon: Share2,
-      color: "text-amber-400 border-amber-400/30 bg-amber-400/10",
     },
   ];
 
   return (
-    <div className="flex flex-col justify-between h-full space-y-2.5">
-      {/* Chapter Title Badge */}
+    <div className="flex flex-col justify-between h-full space-y-2">
+      {/* Chapter Tag & Main Serif Heading */}
       <div>
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
-            SPREAD 02 · CHAPTER 2
-          </span>
-          <span className="text-[10px] font-mono text-[#d3c5ac]">
-            KIẾN TRÚC ĐỒ ÁN
-          </span>
-        </div>
-        <h3 className="font-sans font-bold text-lg text-[#f3ded4] mt-1 leading-snug">
+        <span className="font-sans text-[10px] uppercase tracking-widest text-primary-slate font-semibold block">
+          CHAPTER 2 — SPREAD 02: QUY TRÌNH KDD 7 BƯỚC
+        </span>
+        <h3 className="font-serif font-bold text-xl text-deep-forest mt-1 leading-snug">
           Quy Trình KDD 7 Bước Chuẩn DA-SGU
         </h3>
-        <p className="text-xs text-[#d3c5ac] leading-relaxed">
-          Infographic dây chuyền chế biến cà phê: Chuyển hóa dữ liệu thô thành
-          tri thức và giải pháp kinh tế thực nghiệm.
+        <p className="font-serif italic text-xs text-primary-slate leading-relaxed mt-0.5">
+          Dây chuyền chế biến dữ liệu thô thành tri thức và giải pháp kinh tế lượng thực nghiệm.
         </p>
       </div>
 
-      {/* 7 Pipeline Steps Stack */}
-      <div className="flex-1 flex flex-col justify-between gap-1.5 overflow-hidden">
-        {pipelineSteps.map((item) => {
-          const Icon = item.icon;
+      {/* Editorial Journalistic Timeline */}
+      <div className="relative pl-6 space-y-2.5 my-auto before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[1.5px] before:bg-[#606B70]/25">
+        {timelineSteps.map((step) => {
+          const Icon = step.icon;
           return (
-            <div
-              key={item.step}
-              className="px-2.5 py-1.5 rounded-lg bg-[#281d17]/85 border border-white/5 hover:border-amber-400/30 transition-colors flex items-center gap-2.5"
-            >
-              <div
-                className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${item.color}`}
-              >
-                <Icon className="w-3.5 h-3.5" />
+            <div key={step.num} className="relative flex items-start gap-3 group">
+              {/* Timeline Sage Accent Bullet */}
+              <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-sage-light border border-sage-accent flex items-center justify-center shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-deep-forest" />
               </div>
-              <div className="min-w-0 flex-1">
+
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-[10px] text-amber-300">
-                    BƯỚC {item.step}
-                  </span>
-                  <span className="font-sans font-bold text-[11px] text-[#f3ded4] truncate">
-                    {item.name}
+                  <span className="font-serif font-bold text-xs text-deep-forest tracking-wide">
+                    {step.num}. {step.title}
                   </span>
                 </div>
-                <p className="text-[10px] text-[#d3c5ac] leading-tight truncate">
-                  {item.desc}
+                <p className="font-sans text-[10px] text-teal-slate/85 leading-tight mt-0.5">
+                  {step.sub}
                 </p>
               </div>
             </div>
@@ -107,10 +88,10 @@ export const Spread02Left: React.FC = () => {
         })}
       </div>
 
-      {/* Bottom KPI Card */}
-      <div className="p-2.5 rounded-lg bg-[#332721]/90 border border-white/10 flex items-center justify-between text-[10px] font-mono">
-        <span className="text-[#d3c5ac]">Cam kết học thuật:</span>
-        <span className="text-[#71fdbf] font-bold">
+      {/* Bottom Editorial Callout */}
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium">Cam kết học thuật:</span>
+        <span className="text-deep-forest font-serif font-bold tracking-wider uppercase">
           CHUẨN DA-SGU • ZERO HALLUCINATION • REPRODUCIBLE
         </span>
       </div>

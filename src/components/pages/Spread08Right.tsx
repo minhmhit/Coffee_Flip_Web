@@ -8,50 +8,50 @@ export const Spread08Right: React.FC = () => {
       {/* Chapter Title Badge */}
       <div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
+          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sage-light text-deep-forest border border-sage-accent/30">
             SPREAD 08 · CHAPTER 8
           </span>
-          <span className="text-[10px] font-mono text-[#d3c5ac]">
+          <span className="text-[10px] font-sans uppercase tracking-wider text-primary-slate font-medium">
             HỒ SƠ THỊ TRƯỜNG 12 NĂM
           </span>
         </div>
         <div className="flex items-center justify-between mt-1">
-          <h3 className="font-sans font-bold text-base text-[#f3ded4] leading-tight">
+          <h3 className="font-serif font-bold text-base text-deep-forest leading-tight">
             The 3 Market Regimes: Nhận Diện 3 Thời Kỳ Lịch Sử
           </h3>
-          <span className="text-[9px] font-mono text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20">
+          <span className="text-[9px] font-mono text-primary-slate bg-slate-light px-2 py-0.5 rounded-md border border-slate-border font-medium">
             153 Tháng Chuỗi Thời Gian
           </span>
         </div>
       </div>
 
-      {/* 3 Market Regimes Cards - Distinct Colors */}
-      <div className="grid grid-cols-3 gap-1.5 text-center text-[9px] font-mono">
+      {/* 3 Market Regimes Cards - Clean Academic Cards */}
+      <div className="grid grid-cols-3 gap-1.5 text-center text-[9px] font-sans">
         {/* Regime 1 */}
-        <div className="p-1.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-0.5">
-          <span className="text-[8px] text-blue-300 font-bold block uppercase">
+        <div className="p-2 rounded-xl bg-white border border-slate-border space-y-0.5 shadow-card-subtle">
+          <span className="text-[8.5px] text-primary-slate font-bold block uppercase">
             Cụm 1: Trầm Lắng
           </span>
-          <span className="font-bold text-blue-200 text-xs block">65.200 đ/kg</span>
-          <span className="text-[8px] text-[#d3c5ac] block">79 Tháng (2014-2020)</span>
+          <span className="font-serif font-bold text-deep-forest text-xs block">65.200 đ/kg</span>
+          <span className="text-[8px] text-primary-slate block">79 Tháng (2014-2020)</span>
         </div>
 
         {/* Regime 2 */}
-        <div className="p-1.5 rounded-xl bg-amber-950/40 border border-amber-400/40 space-y-0.5">
-          <span className="text-[8px] text-amber-300 font-bold block uppercase">
+        <div className="p-2 rounded-xl bg-white border border-slate-border space-y-0.5 shadow-card-subtle">
+          <span className="text-[8.5px] text-teal-slate font-bold block uppercase">
             Cụm 2: Bình Ổn
           </span>
-          <span className="font-bold text-amber-200 text-xs block">99.500 đ/kg</span>
-          <span className="text-[8px] text-[#d3c5ac] block">44 Tháng (2020-2024)</span>
+          <span className="font-serif font-bold text-deep-forest text-xs block">99.500 đ/kg</span>
+          <span className="text-[8px] text-primary-slate block">44 Tháng (2020-2024)</span>
         </div>
 
         {/* Regime 3 */}
-        <div className="p-1.5 rounded-xl bg-rose-950/40 border border-rose-500/40 space-y-0.5">
-          <span className="text-[8px] text-rose-300 font-bold block uppercase">
+        <div className="p-2 rounded-xl bg-white border border-slate-border space-y-0.5 shadow-card-subtle">
+          <span className="text-[8.5px] text-deep-forest font-bold block uppercase">
             Cụm 3: Siêu Chu Kỳ
           </span>
-          <span className="font-bold text-rose-200 text-xs block">165.800 đ/kg</span>
-          <span className="text-[8px] text-[#d3c5ac] block">30 Tháng (2024-2026)</span>
+          <span className="font-serif font-bold text-deep-forest text-xs block">165.800 đ/kg</span>
+          <span className="text-[8px] text-primary-slate block">30 Tháng (2024-2026)</span>
         </div>
       </div>
 
@@ -60,8 +60,8 @@ export const Spread08Right: React.FC = () => {
         {/* Top Row: Dual Scatter Plots */}
         <div className="grid grid-cols-2 gap-2 w-full">
           {/* Subplot 1: London Robusta Scatter */}
-          <div className="relative w-full h-[185px] rounded-xl overflow-hidden border border-amber-400/30 bg-white shadow-[0_4px_16px_rgba(0,0,0,0.35)] flex items-center justify-center">
-            <div className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-black/75 text-amber-300 font-mono text-[8px] font-bold shadow-sm backdrop-blur-sm border border-amber-400/30 pointer-events-none">
+          <div className="relative w-full h-[185px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex items-center justify-center">
+            <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-white/95 text-deep-forest font-serif text-[8.5px] font-bold shadow-xs border border-slate-border pointer-events-none">
               Cụm 1, 2, 3: Giá vs Sàn London
             </div>
             <Image
@@ -74,8 +74,8 @@ export const Spread08Right: React.FC = () => {
           </div>
 
           {/* Subplot 2: Oil Brent Scatter */}
-          <div className="relative w-full h-[185px] rounded-xl overflow-hidden border border-amber-400/30 bg-white shadow-[0_4px_16px_rgba(0,0,0,0.35)] flex items-center justify-center">
-            <div className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-black/75 text-[#71fdbf] font-mono text-[8px] font-bold shadow-sm backdrop-blur-sm border border-[#71fdbf]/30 pointer-events-none">
+          <div className="relative w-full h-[185px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex items-center justify-center">
+            <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-white/95 text-deep-forest font-serif text-[8.5px] font-bold shadow-xs border border-slate-border pointer-events-none">
               Cụm 1, 2, 3: Giá vs Dầu Brent
             </div>
             <Image
@@ -89,8 +89,8 @@ export const Spread08Right: React.FC = () => {
         </div>
 
         {/* Bottom Row: Wide Timeline */}
-        <div className="relative w-full h-[195px] rounded-xl overflow-hidden border border-amber-400/30 bg-white shadow-[0_4px_16px_rgba(0,0,0,0.35)] flex items-center justify-center">
-          <div className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-black/75 text-rose-300 font-mono text-[8px] font-bold shadow-sm backdrop-blur-sm border border-rose-500/30 pointer-events-none">
+        <div className="relative w-full h-[195px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex items-center justify-center">
+          <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-white/95 text-deep-forest font-serif text-[8.5px] font-bold shadow-xs border border-slate-border pointer-events-none">
             Diễn Biến Chu Kỳ Thị Trường 153 Tháng (2014 – 2026)
           </div>
           <Image
@@ -104,12 +104,12 @@ export const Spread08Right: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-1.5 rounded-lg bg-[#332721]/90 border border-white/10 flex items-center justify-between text-[9.5px] font-mono">
-        <span className="text-[#d3c5ac] flex items-center gap-1">
-          <Zap className="w-3.5 h-3.5 text-amber-400" />
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium flex items-center gap-1">
+          <Zap className="w-3.5 h-3.5 text-deep-forest shrink-0" />
           Phát hiện chu kỳ:
         </span>
-        <span className="text-amber-300 font-bold truncate">
+        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
           GIAI ĐOẠN 2024–2026 LÀ CÚ DỊCH CHUYỂN CẤU TRÚC LỊCH SỬ (STRUCTURAL BREAK)
         </span>
       </div>
