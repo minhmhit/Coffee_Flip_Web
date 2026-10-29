@@ -17,7 +17,7 @@ export const Spread04Left: React.FC = () => {
         </div>
         <div className="flex items-center justify-between mt-1.5">
           <h3 className="font-serif font-bold text-lg text-deep-forest leading-tight">
-            Kiểm Tra Tuyến Tính &amp; Đấu Trường Stepwise
+            Kiểm Tra Tuyến Tính
           </h3>
           <span className="text-[9px] font-mono text-primary-slate bg-slate-light px-2 py-0.5 rounded border border-[#606B70]/15 font-medium">
             Ngưỡng lọc: p &lt; 0.05
@@ -111,7 +111,7 @@ export const Spread04Left: React.FC = () => {
           Quy tắc quyết định:
         </span>
         <span className="text-deep-forest font-serif font-bold uppercase tracking-wide leading-snug flex-1">
-          3 BIẾN ĐẠT ĐỘ DỐC TUYẾN TÍNH MẠNH · ĐƯỜNG NGANG PHẲNG LÌ BỊ STEPWISE LOẠI BỎ
+          3 BIẾN ĐẠT ĐỘ DỐC TUYẾN TÍNH MẠNH
         </span>
       </div>
     </div>

@@ -16,7 +16,7 @@ export const Spread05Right: React.FC = () => {
           </span>
         </div>
         <h3 className="font-serif font-bold text-lg text-deep-forest mt-1.5 leading-snug">
-          The Cure: Khiên Bảo Vệ White HC3 Robust
+          The Cure: White HC3 Robust
         </h3>
         <p className="font-sans text-xs text-primary-slate italic leading-relaxed mt-0.5">
           Ứng dụng ma trận hiệp phương sai White HC3 (MacKinnon &amp; White) để vô hiệu hóa hoàn toàn hiện tượng phương sai thay đổi.
