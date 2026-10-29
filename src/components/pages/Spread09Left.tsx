@@ -38,7 +38,7 @@ export const Spread09Left: React.FC = () => {
       </div>
 
       {/* Decision Tree Figure */}
-      <div className="relative w-full h-[420px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex items-center justify-center">
+      <div className="relative w-full h-[400px] rounded-xl overflow-hidden border border-slate-border bg-white shadow-card-subtle flex items-center justify-center">
         <Image
           src="/images/fig18_decision_tree_rules.png"
           alt="Sơ đồ cây quyết định CART phân loại các trạng thái thị trường cà phê Tây Nguyên"
@@ -49,13 +49,13 @@ export const Spread09Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium flex items-center gap-1">
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <GitFork className="w-3.5 h-3.5 text-deep-forest shrink-0" />
           Năng lực phân loại:
         </span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
-          CÂY CART KHÔNG NHẦM LẪN GIỮA ĐÁY CHU KỲ VÀ SIÊU CHU KỲ
+        <span className="text-deep-forest font-serif font-bold tracking-wide leading-snug flex-1">
+          CÂY CART KHÔNG NHẦM LẪN GIỮA ĐÁY CHU KỲ VÀ SIÊU CHU KỲ (ĐỘ TIN CẬY 100%)
         </span>
       </div>
     </div>

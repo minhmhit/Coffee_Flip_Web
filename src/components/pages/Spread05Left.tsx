@@ -142,12 +142,12 @@ export const Spread05Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate flex items-center gap-1.5 font-medium">
-          <ShieldCheck className="w-3.5 h-3.5 text-sage-accent" />
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate flex items-center gap-1.5 font-medium shrink-0 whitespace-nowrap">
+          <ShieldCheck className="w-3.5 h-3.5 text-sage-accent shrink-0" />
           Kết luận chẩn đoán:
         </span>
-        <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
+        <span className="text-deep-forest font-serif font-bold uppercase tracking-wide leading-snug flex-1">
           3 PASS · 1 VI PHẠM DO CÚ SỐC 2024–2026 · ĐÃ CHỮA BỆNH BẰNG WHITE HC3
         </span>
       </div>

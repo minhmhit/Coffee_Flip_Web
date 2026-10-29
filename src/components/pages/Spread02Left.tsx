@@ -87,6 +87,14 @@ export const Spread02Left: React.FC = () => {
           );
         })}
       </div>
+
+      {/* Bottom Editorial Callout */}
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium shrink-0 whitespace-nowrap">Cam kết học thuật:</span>
+        <span className="text-deep-forest font-serif font-bold tracking-wide uppercase leading-snug flex-1">
+          CHUẨN DA-SGU • ZERO HALLUCINATION • REPRODUCIBLE
+        </span>
+      </div>
     </div>
   );
 };

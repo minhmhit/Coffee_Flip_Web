@@ -24,10 +24,10 @@ export const Spread01Left: React.FC = () => {
           SGU
         </div>
         <div className="min-w-0">
-          <h4 className="font-serif font-bold text-xs text-deep-forest uppercase tracking-wide truncate">
+          <h4 className="font-serif font-bold text-xs text-deep-forest uppercase tracking-wide leading-snug">
             {PROJECT_INFO.faculty}
           </h4>
-          <p className="font-sans text-[11px] text-primary-slate truncate mt-0.5">
+          <p className="font-sans text-[11px] text-primary-slate leading-snug mt-0.5">
             Bộ Môn CNTT · Đề Tài Khám Phá Tri Thức &amp; Kinh Tế Lượng
           </p>
         </div>
@@ -64,9 +64,9 @@ export const Spread01Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[11px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium">Chặng 1 (Spreads 01 — 05):</span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide uppercase">
+      <div className="p-2.5 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium shrink-0 whitespace-nowrap">Chặng 1 (Spreads 01 — 05):</span>
+        <span className="text-deep-forest font-serif font-bold tracking-wide uppercase leading-snug flex-1">
           TỪ DỮ LIỆU THÔ ĐẾN TRÁI TIM OLS
         </span>
       </div>

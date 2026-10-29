@@ -28,13 +28,13 @@ export const Spread04Left: React.FC = () => {
         <div className="grid grid-cols-2 gap-2 mt-1.5 text-[10px] font-sans">
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sage-light border border-sage-accent/30 text-deep-forest font-medium">
             <CheckCircle2 className="w-3 h-3 text-sage-accent shrink-0" />
-            <span className="truncate">
+            <span className="leading-tight">
               <b>3 CHỌN:</b> Lag1 · London · Dầu Brent (p &lt; 0.001)
             </span>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-light border border-alert-rose/30 text-alert-rose font-medium">
             <XCircle className="w-3 h-3 text-alert-rose shrink-0" />
-            <span className="truncate">
+            <span className="leading-tight">
               <b>3 LOẠI:</b> Mùa Vụ · Sản Lượng · Tỷ Giá (VIF&gt;10)
             </span>
           </div>
@@ -105,12 +105,12 @@ export const Spread04Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate flex items-center gap-1.5 font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-sage-accent" />
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate flex items-center gap-1.5 font-medium shrink-0 whitespace-nowrap">
+          <Sparkles className="w-3.5 h-3.5 text-sage-accent shrink-0" />
           Quy tắc quyết định:
         </span>
-        <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
+        <span className="text-deep-forest font-serif font-bold uppercase tracking-wide leading-snug flex-1">
           3 BIẾN ĐẠT ĐỘ DỐC TUYẾN TÍNH MẠNH · ĐƯỜNG NGANG PHẲNG LÌ BỊ STEPWISE LOẠI BỎ
         </span>
       </div>

@@ -85,12 +85,12 @@ export const Spread10Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium flex items-center gap-1">
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <ShieldCheck className="w-3.5 h-3.5 text-deep-forest shrink-0" />
           Sứ mệnh nghiên cứu:
         </span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
+        <span className="text-deep-forest font-serif font-bold tracking-wide leading-snug flex-1">
           DỮ LIỆU ĐỊNH HÌNH LẠI SINH KẾ &amp; BẢO VỆ NÔNG DÂN VIỆT NAM BỀN VỮNG
         </span>
       </div>

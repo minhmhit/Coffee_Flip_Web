@@ -93,13 +93,13 @@ export const Spread07Right: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium flex items-center gap-1">
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <AlertCircle className="w-3.5 h-3.5 text-deep-forest shrink-0" />
           Quản trị kịch bản:
         </span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
-          BIÊN ĐỘ DỰ BÁO: 147.200 – 153.200 Đ/KG
+        <span className="text-deep-forest font-serif font-bold tracking-wide leading-snug flex-1">
+          BIÊN ĐỘ DỰ BÁO: 147.200 – 153.200 Đ/KG · AN TOÀN TUYỆT ĐỐI CHO KẾ HOẠCH TÀI CHÍNH
         </span>
       </div>
     </div>

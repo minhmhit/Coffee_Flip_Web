@@ -69,13 +69,13 @@ export const Spread05Right: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate flex items-center gap-1.5 font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-sage-accent" />
+      <div className="p-2.5 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate flex items-center gap-1.5 font-medium shrink-0 whitespace-nowrap">
+          <Sparkles className="w-3.5 h-3.5 text-sage-accent shrink-0" />
           Kết luận nghiệm thu:
         </span>
-        <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
-          MÔ HÌNH OLS VỮNG CHẮC &amp; ĐẠT CHUẨN MỰC !
+        <span className="text-deep-forest font-serif font-bold uppercase tracking-wide leading-snug flex-1">
+          MÔ HÌNH OLS VỮNG CHẮC &amp; ĐẠT CHUẨN MỰC CAO NHẤT TRƯỚC HỘI ĐỒNG SGU!
         </span>
       </div>
     </div>

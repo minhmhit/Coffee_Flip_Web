@@ -62,7 +62,7 @@ export const CoverBack: React.FC = () => {
             <span className="block text-[10px] uppercase tracking-wider text-primary-slate font-medium">
               Giảng Viên Hướng Dẫn
             </span>
-            <span className="font-bold text-deep-forest font-serif truncate">
+            <span className="font-bold text-deep-forest font-serif block leading-snug">
               {PROJECT_INFO.mentor}
             </span>
           </div>
@@ -70,7 +70,7 @@ export const CoverBack: React.FC = () => {
             <span className="block text-[10px] uppercase tracking-wider text-primary-slate font-medium">
               Sinh Viên Thực Hiện
             </span>
-            <span className="font-bold text-deep-forest font-serif truncate">
+            <span className="font-bold text-deep-forest font-serif block leading-snug">
               {PROJECT_INFO.authors}
             </span>
           </div>

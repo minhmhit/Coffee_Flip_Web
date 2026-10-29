@@ -73,12 +73,12 @@ export const Spread11Right: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5 text-deep-forest" />
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <Sparkles className="w-3.5 h-3.5 text-deep-forest shrink-0" />
           Happy Ending:
         </span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
+        <span className="text-deep-forest font-serif font-bold tracking-wide leading-snug flex-1">
           KHOA HỌC DỮ LIỆU ĐEM LẠI NỤ CƯỜI CHO BẢN LÀNG VÀ TƯƠNG LAI NÔNG SẢN VIỆT!
         </span>
       </div>
