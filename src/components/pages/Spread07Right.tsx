@@ -16,7 +16,7 @@ export const Spread07Right: React.FC = () => {
         </div>
         <div className="flex items-center justify-between mt-1">
           <h3 className="font-serif font-bold text-base text-deep-forest leading-tight">
-            Tháng 10/2026: 3 Kịch Bản Tương Lai
+            Tháng 10/2026
           </h3>
           <span className="text-[9px] font-mono text-primary-slate bg-slate-light px-2 py-0.5 rounded-md border border-slate-border font-medium">
             Mốc cơ sở: 110.000 đ/kg · London 4.400$

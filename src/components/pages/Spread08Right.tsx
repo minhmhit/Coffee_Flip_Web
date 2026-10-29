@@ -17,7 +17,7 @@ export const Spread08Right: React.FC = () => {
         </div>
         <div className="flex items-center justify-between mt-1">
           <h3 className="font-serif font-bold text-base text-deep-forest leading-tight">
-            The 3 Market Regimes: Nhận Diện 3 Thời Kỳ Lịch Sử
+            The 3 Market Regimes
           </h3>
           <span className="text-[9px] font-mono text-primary-slate bg-slate-light px-2 py-0.5 rounded-md border border-slate-border font-medium">
             153 Tháng Chuỗi Thời Gian

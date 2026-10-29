@@ -16,7 +16,7 @@ export const Spread05Left: React.FC = () => {
           </span>
         </div>
         <h3 className="font-serif font-bold text-lg text-deep-forest mt-1.5 leading-snug">
-          The 4 Guardrails: 4 Trụ Cột Gauss-Markov
+          The 4 Guardrails: Gauss-Markov
         </h3>
         <p className="font-sans text-xs text-primary-slate italic leading-relaxed mt-0.5">
           Kiểm định nghiêm ngặt 4 giả định cốt lõi của OLS cổ điển để đảm bảo tính không chệch và hiệu quả tối ưu (BLUE).
