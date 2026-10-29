@@ -99,7 +99,7 @@ export const Spread07Right: React.FC = () => {
           Quản trị kịch bản:
         </span>
         <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
-          BIÊN ĐỘ DỰ BÁO: 147.200 – 153.200 Đ/KG · AN TOÀN TUYỆT ĐỐI CHO KẾ HOẠCH TÀI CHÍNH
+          BIÊN ĐỘ DỰ BÁO: 147.200 – 153.200 Đ/KG
         </span>
       </div>
     </div>

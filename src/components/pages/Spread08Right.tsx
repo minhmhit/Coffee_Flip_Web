@@ -110,7 +110,7 @@ export const Spread08Right: React.FC = () => {
           Phát hiện chu kỳ:
         </span>
         <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
-          GIAI ĐOẠN 2024–2026 LÀ CÚ DỊCH CHUYỂN CẤU TRÚC LỊCH SỬ (STRUCTURAL BREAK)
+          GIAI ĐOẠN 2024–2026 LÀ CÚ DỊCH CHUYỂN CẤU TRÚC LỊCH SỬ
         </span>
       </div>
     </div>

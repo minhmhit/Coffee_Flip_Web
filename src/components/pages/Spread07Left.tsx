@@ -55,7 +55,7 @@ export const Spread07Left: React.FC = () => {
           Đánh giá chuẩn quốc tế:
         </span>
         <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
-          MAPE &lt; 10% (6.39%) · ĐƯỢC XẾP HẠNG DỰ BÁO RẤT XUẤT SẮC (HIGH ACCURACY)
+          MAPE &lt; 10% (6.39%) · ĐƯỢC XẾP HẠNG DỰ BÁO RẤT TỐT
         </span>
       </div>
     </div>

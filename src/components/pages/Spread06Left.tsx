@@ -79,7 +79,7 @@ export const Spread06Left: React.FC = () => {
           Ý nghĩa kinh tế:
         </span>
         <span className="text-deep-forest font-serif font-bold uppercase tracking-wider truncate">
-          DẦU &gt; 108$ → LẠM PHÁT SUY GIẢM CẦU TOÀN CẦU (DEMAND DESTRUCTION)
+          DẦU &gt; 108$ → LẠM PHÁT SUY GIẢM CẦU TOÀN CẦU
         </span>
       </div>
     </div>

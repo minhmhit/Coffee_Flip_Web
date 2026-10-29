@@ -55,7 +55,7 @@ export const Spread09Left: React.FC = () => {
           Năng lực phân loại:
         </span>
         <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
-          CÂY CART KHÔNG NHẦM LẪN GIỮA ĐÁY CHU KỲ VÀ SIÊU CHU KỲ (ĐỘ TIN CẬY 100%)
+          CÂY CART KHÔNG NHẦM LẪN GIỮA ĐÁY CHU KỲ VÀ SIÊU CHU KỲ
         </span>
       </div>
     </div>

@@ -61,7 +61,7 @@ export const Spread03Left: React.FC = () => {
       <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
         <span className="text-primary-slate font-medium">Kết luận tiền xử lý:</span>
         <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
-          MISSING = 0 · DUP = 0 · Z = 2.91 &lt; 3.0σ (BẢO VỆ TOÀN VẸN ĐỈNH THẬT)
+          MISSING = 0 · DUP = 0 · Z = 2.91 &lt; 3.0σ
         </span>
       </div>
     </div>

@@ -75,7 +75,7 @@ export const Spread05Right: React.FC = () => {
           Kết luận nghiệm thu:
         </span>
         <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
-          MÔ HÌNH OLS VỮNG CHẮC &amp; ĐẠT CHUẨN MỰC CAO NHẤT TRƯỚC HỘI ĐỒNG SGU!
+          MÔ HÌNH OLS VỮNG CHẮC &amp; ĐẠT CHUẨN MỰC !
         </span>
       </div>
     </div>
