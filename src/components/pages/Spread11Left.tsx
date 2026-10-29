@@ -42,9 +42,9 @@ export const Spread11Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium">Báo cáo chuyên khảo:</span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium shrink-0 whitespace-nowrap">Báo cáo chuyên khảo:</span>
+        <span className="text-deep-forest font-serif font-bold tracking-wide leading-snug flex-1">
           DA-SGU KDD RESEARCH LAB · HOÀN THÀNH 100% SỨ MỆNH
         </span>
       </div>

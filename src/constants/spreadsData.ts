@@ -24,7 +24,7 @@ export const SPREADS_CATALOG: SpreadMetadata[] = [
     pages: "03 - 04",
     targetPage: 3,
     title: "THE ARCHITECTURE",
-    subtitle: "KDD Pipeline 7 Bước Chuẩn DA-SGU & Giải Phẫu 153 Tháng",
+    subtitle: "Quy Trình KDD & Giải Phẫu 153 Tháng",
     tag: "FRAMEWORK",
   },
   {

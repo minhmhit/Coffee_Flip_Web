@@ -28,13 +28,13 @@ export const Spread06Right: React.FC = () => {
         <div className="grid grid-cols-2 gap-1.5 mt-1 text-[9.5px] font-sans">
           <div className="p-2 rounded-lg bg-white border border-slate-border text-teal-slate flex items-center gap-1.5 shadow-card-subtle">
             <Trophy className="w-3.5 h-3.5 text-deep-forest shrink-0" />
-            <span className="truncate">
+            <span className="leading-tight">
               <b className="text-deep-forest">QUÁN QUÂN OLS:</b> RMSE = 14,137 đ (R² = +0.810)
             </span>
           </div>
           <div className="p-2 rounded-lg bg-white border border-slate-border text-teal-slate flex items-center gap-1.5 shadow-card-subtle">
             <AlertOctagon className="w-3.5 h-3.5 text-alert-rose shrink-0" />
-            <span className="truncate">
+            <span className="leading-tight">
               <b className="text-alert-rose">MÔ HÌNH CÂY:</b> Sụp đổ R² âm (-0.589 đến -0.835)
             </span>
           </div>
@@ -53,12 +53,12 @@ export const Spread06Right: React.FC = () => {
       </div>
 
       {/* Extrapolation Failure Key Lesson Pill */}
-      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium flex items-center gap-1">
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <Lightbulb className="w-3.5 h-3.5 text-deep-forest shrink-0" />
           Bẫy ngoại suy:
         </span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
+        <span className="text-deep-forest font-serif font-bold tracking-wide leading-snug flex-1">
           CÂY QUYẾT ĐỊNH BẤT LỰC KHI GIÁ VƯỢT TRẦN LỊCH SỬ (&gt;85K) · OLS THẮNG TUYỆT ĐỐI!
         </span>
       </div>

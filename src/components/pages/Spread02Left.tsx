@@ -55,7 +55,7 @@ export const Spread02Left: React.FC = () => {
           CHAPTER 2 — SPREAD 02: QUY TRÌNH KDD 7 BƯỚC
         </span>
         <h3 className="font-serif font-bold text-xl text-deep-forest mt-1 leading-snug">
-          Quy Trình KDD 7 Bước Chuẩn DA-SGU
+          Quy Trình KDD
         </h3>
         <p className="font-serif italic text-xs text-primary-slate leading-relaxed mt-0.5">
           Dây chuyền chế biến dữ liệu thô thành tri thức và giải pháp kinh tế lượng thực nghiệm.
@@ -89,9 +89,9 @@ export const Spread02Left: React.FC = () => {
       </div>
 
       {/* Bottom Editorial Callout */}
-      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium">Cam kết học thuật:</span>
-        <span className="text-deep-forest font-serif font-bold tracking-wider uppercase">
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium shrink-0 whitespace-nowrap">Cam kết học thuật:</span>
+        <span className="text-deep-forest font-serif font-bold tracking-wide uppercase leading-snug flex-1">
           CHUẨN DA-SGU • ZERO HALLUCINATION • REPRODUCIBLE
         </span>
       </div>

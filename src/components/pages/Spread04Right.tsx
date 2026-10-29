@@ -68,9 +68,9 @@ export const Spread04Right: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium">Chất lượng mô hình:</span>
-        <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium shrink-0 whitespace-nowrap">Chất lượng mô hình:</span>
+        <span className="text-deep-forest font-serif font-bold uppercase tracking-wide leading-snug flex-1">
           ADJ R² = 92.34% · F = 487.43 (p &lt; 0.001) · Ý NGHĨA TUYỆT ĐỐI
         </span>
       </div>

@@ -54,12 +54,12 @@ export const Spread03Right: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate flex items-center gap-1.5 font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-sage-accent" />
+      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate flex items-center gap-1.5 font-medium shrink-0 whitespace-nowrap">
+          <Sparkles className="w-3.5 h-3.5 text-sage-accent shrink-0" />
           Kỹ thuật biến đổi:
         </span>
-        <span className="text-deep-forest font-serif font-bold uppercase tracking-wider">
+        <span className="text-deep-forest font-serif font-bold uppercase tracking-wide leading-snug flex-1">
           pd.get_dummies (Mùa Vụ) · LabelEncoder (Mưa) · StandardScaler N(0,1)
         </span>
       </div>

@@ -28,13 +28,13 @@ export const Spread06Left: React.FC = () => {
         <div className="grid grid-cols-2 gap-2 mt-1.5 text-[10px] font-sans">
           <div className="p-2 rounded-lg bg-sage-light border border-sage-accent/30 text-deep-forest flex items-center gap-1.5 font-medium">
             <TrendingUp className="w-3.5 h-3.5 text-sage-accent shrink-0" />
-            <span className="truncate">
+            <span className="leading-tight">
               <b>SÀN LONDON:</b> Tuyến tính (R² = 88.6%)
             </span>
           </div>
           <div className="p-2 rounded-lg bg-white border border-slate-border text-teal-slate flex items-center gap-1.5 font-medium shadow-card-subtle">
             <Activity className="w-3.5 h-3.5 text-primary-slate shrink-0" />
-            <span className="truncate">
+            <span className="leading-tight">
               <b>DẦU BRENT:</b> Parabol X* = 108.12$
             </span>
           </div>
@@ -73,12 +73,12 @@ export const Spread06Left: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2.5 rounded-lg bg-ivory-surface border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate flex items-center gap-1.5 font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-sage-accent" />
+      <div className="p-2 rounded-lg bg-ivory-surface border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate flex items-center gap-1.5 font-medium shrink-0 whitespace-nowrap">
+          <Sparkles className="w-3.5 h-3.5 text-sage-accent shrink-0" />
           Ý nghĩa kinh tế:
         </span>
-        <span className="text-deep-forest font-serif font-bold uppercase tracking-wider truncate">
+        <span className="text-deep-forest font-serif font-bold uppercase tracking-wide leading-snug flex-1">
           DẦU &gt; 108$ → LẠM PHÁT SUY GIẢM CẦU TOÀN CẦU (DEMAND DESTRUCTION)
         </span>
       </div>

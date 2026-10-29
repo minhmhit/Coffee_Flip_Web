@@ -29,7 +29,7 @@ export const Spread01Right: React.FC = () => {
         <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle space-y-1">
           <div className="flex items-center gap-1.5 text-deep-forest">
             <Cpu className="w-3.5 h-3.5 shrink-0 text-teal-slate" />
-            <span className="font-serif font-bold text-xs truncate">Minh Coder (SGU)</span>
+            <span className="font-serif font-bold text-xs">Minh Coder (SGU)</span>
           </div>
           <p className="font-sans text-teal-slate text-[10px] leading-snug line-clamp-2">
             Mùa đông IT, có 3ha rẫy Cư M&apos;gar: Về quê làm Data Farmer?
@@ -43,7 +43,7 @@ export const Spread01Right: React.FC = () => {
         <div className="p-2.5 rounded-xl bg-white border border-slate-border shadow-card-subtle space-y-1">
           <div className="flex items-center gap-1.5 text-deep-forest">
             <Compass className="w-3.5 h-3.5 shrink-0 text-sage-accent" />
-            <span className="font-serif font-bold text-xs truncate">Bảy Lực Điền</span>
+            <span className="font-serif font-bold text-xs">Bảy Lực Điền</span>
           </div>
           <p className="font-sans text-teal-slate text-[10px] leading-snug line-clamp-2">
             Trúng đỉnh 170k đ/kg: Mua xe, xây nhà hay vay nợ tái canh?

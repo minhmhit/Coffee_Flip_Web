@@ -104,12 +104,12 @@ export const Spread08Right: React.FC = () => {
       </div>
 
       {/* Bottom Summary Pill */}
-      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center justify-between text-[10px] font-sans shadow-card-subtle">
-        <span className="text-primary-slate font-medium flex items-center gap-1">
+      <div className="p-2 rounded-lg bg-white border border-slate-border flex items-center gap-2 text-[10px] font-sans shadow-card-subtle">
+        <span className="text-primary-slate font-medium flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <Zap className="w-3.5 h-3.5 text-deep-forest shrink-0" />
           Phát hiện chu kỳ:
         </span>
-        <span className="text-deep-forest font-serif font-bold tracking-wide truncate">
+        <span className="text-deep-forest font-serif font-bold tracking-wide leading-snug flex-1">
           GIAI ĐOẠN 2024–2026 LÀ CÚ DỊCH CHUYỂN CẤU TRÚC LỊCH SỬ (STRUCTURAL BREAK)
         </span>
       </div>
